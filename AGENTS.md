@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Site content (contacts, machine models, sample parts, service intervals) lives in `src/lib/site-data.ts`; pages read from it so copy changes happen in one place.
+- Request forms open a prefilled WhatsApp chat instead of storing leads, because the site has no backend yet; switch to a stored form if Lovable Cloud is enabled.
