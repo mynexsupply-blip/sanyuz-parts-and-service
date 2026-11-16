@@ -8,7 +8,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { Button } from "@/components/ui/button";
 import { PART_SYSTEMS, searchParts, whatsappLink } from "@/lib/site-data";
 
-type PartsSearch = { q?: string; system?: string };
+type PartsSearch = { q?: string | undefined; system?: string | undefined };
 
 export const Route = createFileRoute("/parts")({
   validateSearch: (s: Record<string, unknown>): PartsSearch => ({
