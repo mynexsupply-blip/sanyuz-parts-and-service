@@ -11,13 +11,17 @@ import { PART_SYSTEMS, searchParts, whatsappLink } from "@/lib/site-data";
 type PartsSearch = { q?: string | undefined; system?: string | undefined };
 
 export const Route = createFileRoute("/parts")({
-  validateSearch: (s: Record<string, unknown>): PartsSearch => ({
-    q: typeof s.q === "string" && s.q ? s.q.slice(0, 60) : undefined,
-    system:
-      typeof s.system === "string" && (PART_SYSTEMS as readonly string[]).includes(s.system)
-        ? s.system
-        : undefined,
-  }),
+  validateSearch: (s: Record<string, unknown>): PartsSearch => {
+    const q = s["q"];
+    const system = s["system"];
+    return {
+      q: typeof q === "string" && q ? q.slice(0, 60) : undefined,
+      system:
+        typeof system === "string" && (PART_SYSTEMS as readonly string[]).includes(system)
+          ? system
+          : undefined,
+    };
+  },
   head: () => ({
     meta: [
       { title: "Оригинальные запчасти SANY в Ташкенте | Sanyuz" },
