@@ -10,7 +10,7 @@ export function CountUp({ value, className }: { value: string; className?: strin
     const el = ref.current;
     if (!m || !el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const [, pre, num, post] = m;
+    const [, pre = "", num = "", post = ""] = m;
     const target = parseFloat(num.replace(/\s/g, "").replace(",", "."));
     const decimals = (num.split(".")[1] ?? "").length;
     const grouped = /\s/.test(num.trim());
