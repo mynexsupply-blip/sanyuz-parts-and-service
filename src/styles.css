@@ -218,3 +218,95 @@
 @utility animate-rise {
   animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee 45s linear infinite;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@utility animate-kenburns {
+  animation: kenburns 16s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+
+/* Little engine-idle shake for machine icons on hover */
+@keyframes idle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-1.5px) rotate(-1deg);
+  }
+  75% {
+    transform: translateY(0.5px) rotate(0.6deg);
+  }
+}
+
+@utility animate-idle {
+  animation: idle 0.45s ease-in-out infinite;
+}
+
+@keyframes drive {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120vw);
+  }
+}
+
+@utility animate-drive {
+  animation: drive 18s linear infinite;
+}
+
+@keyframes ping-soft {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@utility animate-ping-soft {
+  animation: ping-soft 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Text readable over photos */
+@utility text-shadow-hero {
+  text-shadow: 0 1px 12px oklch(0.1 0.008 260 / 0.7);
+}
+
+/* Scroll reveal — progressive: content stays visible where unsupported */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-kenburns,
+  .animate-drive,
+  .animate-rise,
+  .animate-ping-soft {
+    animation: none;
+  }
+}

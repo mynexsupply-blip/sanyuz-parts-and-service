@@ -22,27 +22,81 @@ export const STATS = [
   { value: "1 день", label: "отгрузка со склада" },
 ];
 
+export const TRUST_STATS = [
+  { value: "15k+", label: "довольных клиентов" },
+  { value: "4 500+", label: "позиций на складе" },
+  { value: "99.8%", label: "точность подбора" },
+  { value: "24 ч", label: "среднее время ответа" },
+];
+
+export type MachineKind =
+  | "excavators"
+  | "dump-trucks"
+  | "loaders"
+  | "cranes"
+  | "tractors"
+  | "graders"
+  | "rollers"
+  | "pavers"
+  | "concrete-pumps"
+  | "piling-rigs"
+  | "plants"
+  | "tower-cranes"
+  | "crawler-cranes"
+  | "reach-stackers"
+  | "backhoe-loaders"
+  | "roadheaders"
+  | "hammers";
+
 export type MachineCategory = {
-  slug: string;
+  slug: MachineKind;
   name: string;
   count: number;
   summary: string;
 };
 
+// Same types and model counts as the current sanyuz.uz catalog (64 models in total).
 export const CATEGORIES: MachineCategory[] = [
-  { slug: "excavators", name: "Экскаваторы", count: 19, summary: "От мини 1.75 т до карьерных 125 т" },
-  { slug: "dump-trucks", name: "Самосвалы", count: 2, summary: "Карьерные и шахтные 60–105 т" },
-  { slug: "loaders", name: "Погрузчики", count: 3, summary: "Фронтальные 4–5 т, ковш до 4 м³" },
-  { slug: "cranes", name: "Автокраны", count: 3, summary: "25–45 т, стрела до 45 м" },
-  { slug: "graders", name: "Автогрейдеры", count: 3, summary: "15.6–18 т, отвал 4.27 м" },
-  { slug: "rollers", name: "Дорожные катки", count: 6, summary: "Грунтовые, тандемные, пневмоколёсные 3–20 т" },
-  { slug: "pavers", name: "Асфальтоукладчики", count: 2, summary: "Ширина укладки до 9 м" },
-  { slug: "tractors", name: "Седельные тягачи", count: 1, summary: "Перевозка техники до 40 т" },
+  { slug: "excavators", name: "Экскаваторы", count: 19, summary: "От мини 1.75 т на стеснённых площадках до карьерных 125 т" },
+  { slug: "dump-trucks", name: "Самосвалы", count: 2, summary: "Шахтные и карьерные 60–105 т для перевозки породы" },
+  { slug: "loaders", name: "Погрузчики", count: 3, summary: "Фронтальные 4–5 т, ковши до 4 м³" },
+  { slug: "cranes", name: "Автокраны", count: 3, summary: "25–45 т, стрела до 45 м, момент до 1600 кН·м" },
+  { slug: "tractors", name: "Седельные тягачи", count: 1, summary: "Перевозка техники и грузов до 40 т" },
+  { slug: "graders", name: "Автогрейдеры", count: 3, summary: "15.6–18 т, отвал 4.27 м — профилирование дорог" },
+  { slug: "rollers", name: "Дорожные катки", count: 6, summary: "Грунтовые, тандемные и пневмоколёсные 3–20 т" },
+  { slug: "pavers", name: "Асфальтоукладчики", count: 2, summary: "450–900 т/ч, ширина укладки до 9.2 м" },
+  { slug: "concrete-pumps", name: "Бетононасосы", count: 10, summary: "Прицепные и автомобильные 60–80 м³/ч, стрелы до 64 м" },
+  { slug: "piling-rigs", name: "Буровые установки", count: 6, summary: "Сваи диаметром 1.1–2.5 м, бурение до 100 м" },
+  { slug: "plants", name: "Бетонные и асфальтовые заводы", count: 4, summary: "Бетонные 60 м³/ч и асфальтобетонные 100–130 т/ч" },
+  { slug: "tower-cranes", name: "Башенные краны", count: 1, summary: "8 т, стрела до 60 м — высотное строительство" },
+  { slug: "crawler-cranes", name: "Гусеничные краны", count: 1, summary: "135 т, стрела до 76 м — тяжёлый монтаж" },
+  { slug: "reach-stackers", name: "Ричстакеры", count: 1, summary: "45 т для обработки контейнеров" },
+  { slug: "backhoe-loaders", name: "Экскаваторы-погрузчики", count: 1, summary: "9.2 т: ковш погрузчика 1.0 м³ и экскаватора 0.2 м³" },
+  { slug: "roadheaders", name: "Проходческие комбайны", count: 1, summary: "120 т для проведения горных выработок" },
 ];
+
+export const HAMMERS = {
+  slug: "hammers" as const,
+  name: "Гидромолоты и адаптеры",
+  summary: "Гидромолоты SH-серии и быстросъёмные адаптеры для экскаваторов SANY.",
+};
+
+/** Russian plural for a model count: 1 модель, 3 модели, 19 моделей, 21 модель. */
+export function pluralModels(n: number) {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  const word =
+    m10 === 1 && m100 !== 11
+      ? "модель"
+      : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)
+        ? "модели"
+        : "моделей";
+  return `${n} ${word}`;
+}
 
 export type Machine = {
   model: string;
-  category: string;
+  category: MachineKind;
   weight: string;
   engine: string;
   power: string;

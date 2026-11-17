@@ -78,6 +78,22 @@ function ContactsPage() {
           </div>
         </aside>
       </section>
+
+      <section className="container-site pb-16 md:pb-24">
+        <h2 className="text-2xl font-bold md:text-3xl">Мы на карте</h2>
+        <p className="mt-2 text-muted-foreground">
+          Офис и склад в Ташкенте. Приезжайте или оставьте заявку — подберём технику и запчасти.
+        </p>
+        <div className="mt-6 overflow-hidden rounded-lg border border-border shadow-card">
+          <iframe
+            title="Sanyuz на карте Ташкента"
+            src="https://maps.google.com/maps?q=%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82&z=11&output=embed"
+            className="block h-80 w-full md:h-[28rem]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+      </section>
     </>
   );
 }
