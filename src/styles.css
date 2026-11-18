@@ -310,3 +310,158 @@
     animation: none;
   }
 }
+
+/* Outlined display text; set the stroke with [--stroke:var(--token)] */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--stroke, var(--color-foreground));
+}
+
+/* Cursor-following glow; pair with trackSpotlight() */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--primary-glow) 28%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@utility animate-marquee-reverse {
+  animation: marquee-reverse 50s linear infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes scan {
+  from {
+    top: -5rem;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+@utility animate-scan {
+  animation: scan 3.2s linear infinite;
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@utility animate-fill {
+  animation: grow-x 2s linear both;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@utility animate-blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes drive-in {
+  from {
+    opacity: 0;
+    transform: translateX(-48px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@utility animate-drive-in {
+  animation: drive-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes truck-go {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 3.5rem);
+  }
+}
+
+/* Scroll progress bar under the header */
+.scroll-progress {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .process-truck {
+      animation: truck-go linear both;
+      animation-timeline: --process;
+      animation-range: entry 40% exit 20%;
+    }
+    .process-fill {
+      animation: grow-x linear both;
+      animation-timeline: --process;
+      animation-range: entry 40% exit 20%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-reverse,
+  .animate-float,
+  .animate-scan,
+  .animate-fill,
+  .animate-blink,
+  .animate-drive-in {
+    animation: none;
+  }
+}

@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
+import { FloatingContact } from "@/components/site/FloatingContact";
 import { Footer } from "@/components/site/Footer";
 
 function NotFoundComponent() {
@@ -137,6 +138,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <Footer />
+        <FloatingContact />
       </div>
     </QueryClientProvider>
   );

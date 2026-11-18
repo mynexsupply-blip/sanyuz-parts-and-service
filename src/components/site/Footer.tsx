@@ -1,6 +1,9 @@
 import { Link } from "@tanstack/react-router";
 
-import { CONTACTS, NAV } from "@/lib/site-data";
+import { MessageCircle, Send } from "lucide-react";
+
+import { CATEGORIES, CONTACTS, NAV, whatsappLink } from "@/lib/site-data";
+import { MachineIcon } from "./MachineIcon";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -13,6 +16,26 @@ export function Footer() {
           <p className="max-w-sm text-sm text-steel-muted">
             Поставщик техники и оригинальных запчастей SANY в Узбекистане. Склад и сервис в Ташкенте.
           </p>
+          <div className="flex gap-2">
+            <a
+              href={whatsappLink("Здравствуйте!")}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              className="grid size-10 place-items-center rounded-sm border border-steel-border transition-colors hover:border-primary-glow hover:bg-primary"
+            >
+              <MessageCircle className="size-4" />
+            </a>
+            <a
+              href={CONTACTS.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Telegram"
+              className="grid size-10 place-items-center rounded-sm border border-steel-border transition-colors hover:border-primary-glow hover:bg-primary"
+            >
+              <Send className="size-4" />
+            </a>
+          </div>
         </div>
         <div>
           <p className="eyebrow mb-4 text-steel-muted">Разделы</p>
@@ -43,6 +66,16 @@ export function Footer() {
             <li className="text-steel-muted">{CONTACTS.hours}</li>
           </ul>
         </div>
+      </div>
+      <div className="container-site overflow-hidden" aria-hidden>
+        <div className="flex justify-between gap-4 text-steel-muted/50">
+          {CATEGORIES.slice(0, 8).map((c) => (
+            <MachineIcon key={c.slug} kind={c.slug} className="h-8 w-8 shrink-0 md:h-10 md:w-10" />
+          ))}
+        </div>
+        <p className="mt-4 select-none text-center font-display text-[21vw] font-bold leading-[0.85] tracking-tighter text-outline [--stroke:var(--steel-border)] xl:text-[17rem]">
+          SANYUZ
+        </p>
       </div>
       <div className="border-t border-steel-border">
         <div className="container-site flex flex-col gap-2 py-5 text-xs text-steel-muted md:flex-row md:justify-between">

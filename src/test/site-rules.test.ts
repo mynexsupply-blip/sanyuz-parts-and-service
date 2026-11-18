@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CATEGORIES, pluralModels, searchParts, serviceForHours } from "@/lib/site-data";
+import { CATEGORIES, isOfficeOpen, pluralModels, searchParts, serviceForHours } from "@/lib/site-data";
 
 describe("service calculator", () => {
   it("has no scheduled service below 250 hours", () => {
@@ -37,5 +37,20 @@ describe("model count wording", () => {
 describe("catalog", () => {
   it("lists 64 models across all machine types, like sanyuz.uz", () => {
     expect(CATEGORIES.reduce((sum, c) => sum + c.count, 0)).toBe(64);
+  });
+});
+
+describe("office hours (Tashkent, Mon–Fri 09:00–18:00)", () => {
+  it("is open on Wednesday at 10:00 Tashkent time", () => {
+    expect(isOfficeOpen(new Date("2026-11-18T05:00:00Z"))).toBe(true);
+  });
+  it("is closed on Wednesday at 05:36 Tashkent time", () => {
+    expect(isOfficeOpen(new Date("2026-11-18T00:36:00Z"))).toBe(false);
+  });
+  it("is closed at 18:00 Tashkent time", () => {
+    expect(isOfficeOpen(new Date("2026-11-18T13:00:00Z"))).toBe(false);
+  });
+  it("is closed on Saturday at noon", () => {
+    expect(isOfficeOpen(new Date("2026-11-21T07:00:00Z"))).toBe(false);
   });
 });

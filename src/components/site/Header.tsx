@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, Phone, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { CONTACTS, NAV } from "@/lib/site-data";
@@ -8,9 +8,20 @@ import { Logo } from "./Logo";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md transition-shadow ${scrolled ? "shadow-card" : ""}`}
+    >
+      <div className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gradient-primary" aria-hidden />
       <div className="container-site flex h-16 items-center justify-between gap-6">
         <Logo />
 
@@ -19,8 +30,8 @@ export function Header() {
             <Link
               key={item.to}
               to={item.to}
-              className="rounded-sm px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
-              activeProps={{ className: "text-primary hover:text-primary" }}
+              className="relative rounded-sm px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:text-foreground hover:after:scale-x-100"
+              activeProps={{ className: "text-primary hover:text-primary after:scale-x-100" }}
             >
               {item.label}
             </Link>

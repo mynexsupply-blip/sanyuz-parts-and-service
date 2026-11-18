@@ -203,3 +203,40 @@ export function searchParts(query: string, system: string): Part[] {
 export function whatsappLink(text: string) {
   return `${CONTACTS.whatsapp}?text=${encodeURIComponent(text)}`;
 }
+
+/** Tashkent is UTC+5 all year. Office hours: Mon–Fri 09:00–18:00. */
+export function isOfficeOpen(date: Date): boolean {
+  const t = new Date(date.getTime() + 5 * 3_600_000);
+  const day = t.getUTCDay();
+  const hour = t.getUTCHours();
+  return day >= 1 && day <= 5 && hour >= 9 && hour < 18;
+}
+
+// Home page: popular models shown in the model spotlight (must exist in MACHINES).
+export const SPOTLIGHT_MODELS = ["SY215C", "SY365H", "SY750H", "SW956K", "STC450", "SKT105E"] as const;
+
+// Home page: example walk-through of picking a part by serial number.
+export const FINDER_DEMO = [
+  { step: "Бренд", value: "SANY" },
+  { step: "Модель", value: "SY215C" },
+  { step: "Серийный номер", value: "SY021C•••••" },
+  { step: "Система", value: "Гидравлика" },
+  { step: "Узел", value: "Фильтр возвратный" },
+] as const;
+export const FINDER_RESULT_SKU = "60200375";
+
+export const PROCESS = [
+  { title: "Заявка", text: "Пишете в WhatsApp, звоните или оставляете заявку: артикул, модель или фото шильдика." },
+  { title: "Подбор за 15 минут", text: "Сверяем деталь по каталогу SANY и серийному номеру именно вашей машины." },
+  { title: "Счёт и резерв", text: "Фиксируем цену и резервируем позицию на складе в Ташкенте." },
+  { title: "Отгрузка", text: "Самовывоз в день оплаты или доставка по всему Узбекистану." },
+];
+
+export const SLOGANS = [
+  "Оригинальные запчасти",
+  "Склад в Ташкенте",
+  "Гарантия",
+  "Отгрузка день в день",
+  "Сервис на объекте",
+  "Прямые поставки SANY",
+];
