@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CONTACTS, NAV } from "@/lib/site-data";
 import { Logo } from "./Logo";
+import { SiteSearch } from "./SiteSearch";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -39,7 +40,8 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
-          <a href={CONTACTS.phoneHref} className="font-mono text-sm font-medium text-foreground">
+          <SiteSearch />
+          <a href={CONTACTS.phoneHref} className="hidden font-mono text-sm font-medium text-foreground lg:inline">
             {CONTACTS.phone}
           </a>
           <Button asChild variant="hero">
@@ -48,6 +50,7 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
+          <SiteSearch compact />
           <Button asChild variant="ghost" size="icon" aria-label="Позвонить">
             <a href={CONTACTS.phoneHref}>
               <Phone />

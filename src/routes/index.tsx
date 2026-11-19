@@ -19,6 +19,7 @@ import partsImg from "@/assets/spare-parts.jpg";
 import serviceImg from "@/assets/service-workshop.jpg";
 import { CountUp } from "@/components/site/CountUp";
 import { CtaBand } from "@/components/site/CtaBand";
+import { IndustrySolutions } from "@/components/site/IndustrySolutions";
 import { KineticBand } from "@/components/site/KineticBand";
 import { MachineIcon } from "@/components/site/MachineIcon";
 import { MachineMarquee } from "@/components/site/MachineMarquee";
@@ -329,6 +330,20 @@ function Index() {
             Узнать наличие <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </span>
         </a>
+      </section>
+
+      {/* Industries */}
+      <section className="border-t border-border">
+        <div className="container-site py-16 md:py-24">
+          <SectionHeading
+            eyebrow="Решения по отраслям"
+            title="Техника под вашу задачу"
+            lead="Подбираем комплект машин под отрасль — и обслуживаем весь парк одним договором."
+          />
+          <div className="mt-10">
+            <IndustrySolutions />
+          </div>
+        </div>
       </section>
 
       {/* Model spotlight */}

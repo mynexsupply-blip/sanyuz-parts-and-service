@@ -172,6 +172,17 @@
   }
 }
 
+/* Dark fade over industry photos so white text stays readable */
+@utility industry-shade {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--steel) 35%, transparent) 0%,
+    transparent 30%,
+    color-mix(in oklab, var(--steel) 70%, transparent) 60%,
+    var(--steel) 100%
+  );
+}
+
 @utility shadow-card {
   box-shadow: var(--shadow-card);
 }

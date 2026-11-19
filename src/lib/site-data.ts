@@ -240,3 +240,67 @@ export const SLOGANS = [
   "Сервис на объекте",
   "Прямые поставки SANY",
 ];
+
+// Home page: solutions by industry, like Volvo CE / Cat / Komatsu. Machine types must exist in CATEGORIES.
+export type Industry = { slug: string; name: string; text: string; kinds: MachineKind[] };
+export const INDUSTRIES: Industry[] = [
+  {
+    slug: "mining",
+    name: "Карьеры и горная добыча",
+    text: "Карьерные экскаваторы, самосвалы до 105 т и проходческие комбайны для работы 24/7.",
+    kinds: ["excavators", "dump-trucks", "loaders", "roadheaders"],
+  },
+  {
+    slug: "roads",
+    name: "Дорожное строительство",
+    text: "Полный дорожный комплекс: от профилирования грунта до укладки и уплотнения асфальта.",
+    kinds: ["graders", "rollers", "pavers", "plants"],
+  },
+  {
+    slug: "building",
+    name: "Гражданское строительство",
+    text: "Бетононасосы, башенные и автокраны, буровые установки для фундаментов и высоток.",
+    kinds: ["concrete-pumps", "tower-cranes", "cranes", "piling-rigs"],
+  },
+  {
+    slug: "logistics",
+    name: "Порты и логистика",
+    text: "Ричстакеры для контейнеров, тягачи и тяжёлые краны для перевалки и монтажа.",
+    kinds: ["reach-stackers", "tractors", "crawler-cranes", "loaders"],
+  },
+];
+
+// Machines page: power classes for the model finder (kW, lower bound inclusive, upper exclusive).
+export const POWER_CLASSES = [
+  { id: "all", label: "Любая мощность", min: 0, max: Infinity },
+  { id: "s", label: "до 100 кВт", min: 0, max: 100 },
+  { id: "m", label: "100–200 кВт", min: 100, max: 200 },
+  { id: "l", label: "200–400 кВт", min: 200, max: 400 },
+  { id: "xl", label: "400+ кВт", min: 400, max: Infinity },
+] as const;
+export type PowerClassId = (typeof POWER_CLASSES)[number]["id"];
+
+export const MAX_COMPARE = 3;
+
+export function filterMachines(opts: { kind: MachineKind | "all"; power: PowerClassId; query: string }): Machine[] {
+  const cls = POWER_CLASSES.find((c) => c.id === opts.power) ?? POWER_CLASSES[0];
+  const q = opts.query.trim().toLowerCase();
+  return MACHINES.filter((m) => {
+    if (opts.kind !== "all" && m.category !== opts.kind) return false;
+    const kw = parseFloat(m.power);
+    if (kw < cls.min || kw >= cls.max) return false;
+    if (!q) return true;
+    return (
+      m.model.toLowerCase().includes(q) ||
+      m.engine.toLowerCase().includes(q) ||
+      m.note.toLowerCase().includes(q)
+    );
+  });
+}
+
+/** Adds or removes a model from the comparison list; keeps at most MAX_COMPARE models. */
+export function toggleCompare(list: string[], model: string): string[] {
+  if (list.includes(model)) return list.filter((m) => m !== model);
+  if (list.length >= MAX_COMPARE) return list;
+  return [...list, model];
+}

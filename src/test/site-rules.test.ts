@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { CATEGORIES, isOfficeOpen, pluralModels, searchParts, serviceForHours } from "@/lib/site-data";
+import {
+  CATEGORIES,
+  INDUSTRIES,
+  filterMachines,
+  isOfficeOpen,
+  pluralModels,
+  searchParts,
+  serviceForHours,
+  toggleCompare,
+} from "@/lib/site-data";
 
 describe("service calculator", () => {
   it("has no scheduled service below 250 hours", () => {
@@ -52,5 +61,36 @@ describe("office hours (Tashkent, Mon–Fri 09:00–18:00)", () => {
   });
   it("is closed on Saturday at noon", () => {
     expect(isOfficeOpen(new Date("2026-11-21T07:00:00Z"))).toBe(false);
+  });
+});
+
+describe("machine finder", () => {
+  it("power class 400+ kW keeps only machines of 400 kW and more", () => {
+    expect(filterMachines({ kind: "all", power: "xl", query: "" }).map((m) => m.model)).toEqual(["SKT105E"]);
+  });
+  it("power class up to 100 kW lists the mini excavators and the tandem roller", () => {
+    expect(filterMachines({ kind: "all", power: "s", query: "" }).map((m) => m.model)).toEqual([
+      "SY16C",
+      "SY35U",
+      "SY50U",
+      "STR130C",
+    ]);
+  });
+  it("combines type and engine search", () => {
+    expect(filterMachines({ kind: "excavators", power: "all", query: "cummins" }).map((m) => m.model)).toEqual(["SY750H"]);
+  });
+});
+
+describe("model comparison", () => {
+  it("adds a model", () => expect(toggleCompare(["SY215C"], "SY365H")).toEqual(["SY215C", "SY365H"]));
+  it("removes a model that is already compared", () => expect(toggleCompare(["SY215C", "SY365H"], "SY215C")).toEqual(["SY365H"]));
+  it("never holds more than 3 models", () =>
+    expect(toggleCompare(["SY215C", "SY365H", "SY750H"], "SW956K")).toEqual(["SY215C", "SY365H", "SY750H"]));
+});
+
+describe("industries", () => {
+  it("only point to machine types that exist in the catalog", () => {
+    const slugs = new Set(CATEGORIES.map((c) => c.slug));
+    expect(INDUSTRIES.flatMap((i) => i.kinds).every((k) => slugs.has(k))).toBe(true);
   });
 });

@@ -1,12 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, GitCompareArrows, MessageCircle, Plus, Search, X } from "lucide-react";
+import { useMemo, useState } from "react";
 
 import fleetImg from "@/assets/machines-fleet.jpg";
+import { CompareDialog } from "@/components/site/CompareDialog";
 import { CtaBand } from "@/components/site/CtaBand";
 import { MachineIcon } from "@/components/site/MachineIcon";
 import { PageHero } from "@/components/site/PageHero";
 import { Button } from "@/components/ui/button";
-import { CATEGORIES, HAMMERS, MACHINES, pluralModels, whatsappLink } from "@/lib/site-data";
+import {
+  CATEGORIES,
+  HAMMERS,
+  MAX_COMPARE,
+  POWER_CLASSES,
+  filterMachines,
+  pluralModels,
+  toggleCompare,
+  whatsappLink,
+  type MachineKind,
+  type PowerClassId,
+} from "@/lib/site-data";
 
 export const Route = createFileRoute("/machines")({
   head: () => ({
@@ -28,11 +41,37 @@ export const Route = createFileRoute("/machines")({
   component: MachinesPage,
 });
 
+const chip =
+  "group flex shrink-0 items-center gap-2 rounded-sm border px-3 py-1.5 text-sm font-semibold transition-colors";
+const chipIdle = "border-input bg-card hover:border-primary hover:text-primary";
+const chipActive = "border-primary bg-primary text-primary-foreground";
+
 function MachinesPage() {
+  const [kind, setKind] = useState<MachineKind | "all">("all");
+  const [power, setPower] = useState<PowerClassId>("all");
+  const [query, setQuery] = useState("");
+  const [compare, setCompare] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+
+  const found = useMemo(() => filterMachines({ kind, power, query }), [kind, power, query]);
+  const narrowed = power !== "all" || query.trim() !== "";
+  const filtered = narrowed || kind !== "all";
+
   const groups = CATEGORIES.map((c) => ({
     ...c,
-    items: MACHINES.filter((m) => m.category === c.slug),
-  }));
+    items: found.filter((m) => m.category === c.slug),
+  })).filter((g) => (kind === "all" ? !narrowed || g.items.length > 0 : g.slug === kind));
+
+  const reset = () => {
+    setKind("all");
+    setPower("all");
+    setQuery("");
+  };
+
+  const pickKind = (k: MachineKind | "all") => {
+    setKind(k);
+    document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <>
@@ -43,29 +82,96 @@ function MachinesPage() {
         image={fleetImg}
       />
 
-      <nav className="sticky top-16 z-40 border-b border-border bg-background/95 backdrop-blur" aria-label="Типы техники">
-        <div className="container-site flex gap-2 overflow-x-auto py-3">
-          {groups.map((g) => (
-            <a
-              key={g.slug}
-              href={`#${g.slug}`}
-              className="group flex shrink-0 items-center gap-2 rounded-sm border border-input bg-card px-3 py-1.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
+      <div className="sticky top-16 z-40 border-b border-border bg-background/95 backdrop-blur" aria-label="Подбор техники">
+        <div className="container-site flex gap-2 overflow-x-auto py-3" role="group" aria-label="Тип техники">
+          <button type="button" onClick={() => pickKind("all")} className={`${chip} ${kind === "all" ? chipActive : chipIdle}`}>
+            Все типы
+          </button>
+          {CATEGORIES.map((c) => (
+            <button
+              key={c.slug}
+              type="button"
+              aria-pressed={kind === c.slug}
+              onClick={() => pickKind(kind === c.slug ? "all" : c.slug)}
+              className={`${chip} ${kind === c.slug ? chipActive : chipIdle}`}
             >
-              <MachineIcon kind={g.slug} className="size-6 text-primary group-hover:animate-idle" />
-              {g.name}
-            </a>
+              <MachineIcon
+                kind={c.slug}
+                className={`size-6 group-hover:animate-idle ${kind === c.slug ? "" : "text-primary"}`}
+              />
+              {c.name}
+            </button>
           ))}
-          <a
-            href={`#${HAMMERS.slug}`}
-            className="group flex shrink-0 items-center gap-2 rounded-sm border border-input bg-card px-3 py-1.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary"
-          >
+          <a href={`#${HAMMERS.slug}`} className={`${chip} ${chipIdle}`}>
             <MachineIcon kind="hammers" className="size-6 text-primary group-hover:animate-idle" />
             Гидромолоты
           </a>
         </div>
-      </nav>
+      </div>
 
-      <div className="container-site space-y-16 py-14 md:py-20">
+      <div id="catalog" className="container-site scroll-mt-32 pt-10 md:pt-14">
+        <div className="relative overflow-hidden rounded-lg bg-steel p-5 text-steel-foreground md:p-6">
+          <div className="blueprint absolute inset-0 opacity-20" aria-hidden />
+          <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center">
+            <div className="lg:w-56">
+              <p className="eyebrow text-primary-glow">Подбор техники</p>
+              <p className="mt-1 font-display text-lg font-bold">
+                Найдено: <span className="text-primary-glow">{found.length}</span>
+              </p>
+            </div>
+            <label className="relative flex-1">
+              <span className="sr-only">Модель, двигатель или задача</span>
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-steel-muted" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Модель, двигатель или задача — SY215C, Cummins, карьер"
+                className="h-11 w-full rounded-md border border-steel-border bg-steel pl-9 pr-3 text-sm text-steel-foreground outline-none placeholder:text-steel-muted focus:border-primary-glow"
+              />
+            </label>
+            <div className="flex gap-1.5 overflow-x-auto" role="group" aria-label="Мощность">
+              {POWER_CLASSES.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={power === p.id}
+                  onClick={() => setPower(p.id)}
+                  className={`shrink-0 rounded-sm border px-3 py-2 font-mono text-xs font-medium transition-colors ${power === p.id ? "border-primary bg-primary text-primary-foreground" : "border-steel-border text-steel-muted hover:border-primary-glow hover:text-steel-foreground"}`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+            {filtered && (
+              <button
+                type="button"
+                onClick={reset}
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary-glow"
+              >
+                <X className="size-4" /> Сбросить
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="container-site space-y-16 py-12 md:py-16">
+        {groups.length === 0 && (
+          <div className="rounded-lg border-2 border-dashed border-input p-10 text-center">
+            <p className="font-display text-xl font-bold">Под такие условия моделей в каталоге нет</p>
+            <p className="mt-2 text-muted-foreground">Напишите задачу — подберём машину из полной линейки SANY.</p>
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button asChild variant="hero" size="lg">
+                <a href={whatsappLink(`Здравствуйте! Подберите технику SANY: ${query || "под мою задачу"}.`)} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle /> Подобрать в WhatsApp
+                </a>
+              </Button>
+              <Button variant="outline" size="lg" onClick={reset}>
+                Сбросить фильтры
+              </Button>
+            </div>
+          </div>
+        )}
         {groups.map((g) => (
           <section key={g.slug} id={g.slug} className="scroll-mt-32">
             <div className="flex items-center gap-4 border-b-2 border-foreground pb-4">
@@ -84,7 +190,8 @@ function MachinesPage() {
               {g.items.map((m) => (
                 <article
                   key={m.model}
-                  className="reveal group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card p-5 shadow-card transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-primary"
+                  id={`model-${m.model}`}
+                  className="group scroll-mt-36 relative flex flex-col overflow-hidden rounded-lg border border-border bg-card p-5 shadow-card transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-primary"
                 >
                   <MachineIcon
                     kind={g.slug}
@@ -111,7 +218,21 @@ function MachinesPage() {
                       <dd className="mt-0.5 font-medium">{m.bucket}</dd>
                     </div>
                   </dl>
-                  <div className="relative mt-auto flex gap-2 pt-6">
+                  <button
+                    type="button"
+                    aria-pressed={compare.includes(m.model)}
+                    disabled={!compare.includes(m.model) && compare.length >= MAX_COMPARE}
+                    onClick={() => setCompare((l) => toggleCompare(l, m.model))}
+                    className={`relative mt-4 inline-flex items-center gap-2 self-start rounded-sm text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${compare.includes(m.model) ? "text-primary" : "text-muted-foreground hover:text-primary"}`}
+                  >
+                    <span
+                      className={`grid size-5 place-items-center rounded-sm border ${compare.includes(m.model) ? "border-primary bg-primary text-primary-foreground" : "border-input"}`}
+                    >
+                      {compare.includes(m.model) ? <Check className="size-3.5" /> : <Plus className="size-3.5" />}
+                    </span>
+                    {compare.includes(m.model) ? "В сравнении" : "Сравнить"}
+                  </button>
+                  <div className="relative mt-auto flex gap-2 pt-5">
                     <Button asChild variant="default" className="flex-1">
                       <a
                         href={whatsappLink(`Здравствуйте! Интересует цена на SANY ${m.model}.`)}
@@ -129,6 +250,7 @@ function MachinesPage() {
                   </div>
                 </article>
               ))}
+              {!narrowed && (
               <a
                 href={whatsappLink(`Здравствуйте! Подберите, пожалуйста: ${g.name.toLowerCase()} SANY.`)}
                 target="_blank"
@@ -148,6 +270,7 @@ function MachinesPage() {
                   </span>
                 </span>
               </a>
+              )}
             </div>
           </section>
         ))}
@@ -179,6 +302,42 @@ function MachinesPage() {
       </div>
 
       <CtaBand />
+
+      {compare.length > 0 && (
+        <div className="fixed bottom-4 left-4 right-20 z-50 md:left-1/2 md:right-auto md:-translate-x-1/2">
+          <div className="animate-rise flex items-center gap-3 rounded-lg border border-steel-border bg-steel p-2 pl-4 text-steel-foreground shadow-elegant">
+            <GitCompareArrows className="hidden size-5 shrink-0 text-primary-glow sm:block" />
+            <ul className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto">
+              {compare.map((m) => (
+                <li key={m}>
+                  <button
+                    type="button"
+                    onClick={() => setCompare((l) => toggleCompare(l, m))}
+                    aria-label={`Убрать ${m} из сравнения`}
+                    className="inline-flex items-center gap-1 rounded-sm bg-steel-border px-2 py-1 font-mono text-xs"
+                  >
+                    {m} <X className="size-3" />
+                  </button>
+                </li>
+              ))}
+              {Array.from({ length: MAX_COMPARE - compare.length }).map((_, i) => (
+                <li key={i} className="hidden rounded-sm border border-dashed border-steel-border px-3 py-1 font-mono text-xs text-steel-muted sm:block">
+                  + модель
+                </li>
+              ))}
+            </ul>
+            <Button variant="hero" size="sm" disabled={compare.length < 2} onClick={() => setCompareOpen(true)}>
+              Сравнить {compare.length}/{MAX_COMPARE}
+            </Button>
+          </div>
+        </div>
+      )}
+      <CompareDialog
+        models={compare}
+        open={compareOpen}
+        onOpenChange={setCompareOpen}
+        onRemove={(m) => setCompare((l) => l.filter((x) => x !== m))}
+      />
     </>
   );
 }
