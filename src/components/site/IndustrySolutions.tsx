@@ -65,7 +65,7 @@ export function IndustrySolutions() {
             </ul>
             <Link
               to="/machines"
-              hash={ind.kinds[0]}
+              hash={ind.kinds[0] ?? ""}
               className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-glow"
             >
               Подобрать технику
