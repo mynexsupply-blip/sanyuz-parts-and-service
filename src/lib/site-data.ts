@@ -304,3 +304,63 @@ export function toggleCompare(list: string[], model: string): string[] {
   if (list.length >= MAX_COMPARE) return list;
   return [...list, model];
 }
+
+// Home showcase, numbered panels in the style of Liebherr's hero.
+export const SHOWCASE = [
+  {
+    id: "machines",
+    eyebrow: "Техника",
+    title: "Новая техника SANY",
+    text: "Экскаваторы, самосвалы, погрузчики, краны и дорожная техника — 64 модели под ваши задачи.",
+    cta: "Смотреть каталог",
+  },
+  {
+    id: "parts",
+    eyebrow: "Запчасти",
+    title: "Оригинальные запчасти",
+    text: "Фильтры, гидравлика, ходовая, уплотнения. Подбор по артикулу, модели или серийному номеру.",
+    cta: "Найти деталь",
+  },
+  {
+    id: "service",
+    eyebrow: "Сервис",
+    title: "Сервис и ремонт",
+    text: "ТО по регламенту завода, диагностика, ремонт в сервисе или на вашем объекте.",
+    cta: "Записаться на сервис",
+  },
+  {
+    id: "mining",
+    eyebrow: "Отрасли",
+    title: "Решения для карьеров",
+    text: "Карьерные экскаваторы, самосвалы и погрузчики — комплект машин и сервис одним договором.",
+    cta: "Подобрать технику",
+  },
+] as const;
+
+export type PartSystem = (typeof PART_SYSTEMS)[number];
+
+export type PartHotspot = {
+  id: string;
+  label: string;
+  systems: PartSystem[];
+  /** Position on the 640×360 machine drawing. */
+  x: number;
+  y: number;
+  text: string;
+};
+
+// Clickable machine nodes on the home blueprint; each opens matching part systems.
+export const PART_HOTSPOTS: PartHotspot[] = [
+  { id: "engine", label: "Двигатель и фильтры", systems: ["Двигатель", "Фильтры"], x: 160, y: 212, text: "Форсунки, турбокомпрессоры, фильтры масла, топлива и воздуха для ТО по регламенту." },
+  { id: "electrics", label: "Кабина и электрика", systems: ["Электрика"], x: 284, y: 140, text: "Стартеры, датчики, контроллеры и проводка — диагностика ошибок по коду." },
+  { id: "hydraulics", label: "Гидравлика", systems: ["Гидравлика"], x: 360, y: 168, text: "Основные насосы, гидроцилиндры и распределители для стрелы, рукояти и ковша." },
+  { id: "seals", label: "Уплотнения", systems: ["Уплотнения"], x: 506, y: 150, text: "Ремкомплекты гидроцилиндров и поворотного соединения — без течей и простоев." },
+  { id: "tools", label: "Ковш и зубья", systems: ["Рабочее оборудование"], x: 560, y: 284, text: "Зубья, коронки и адаптеры ковша — износ по графику, а не в разгар смены." },
+  { id: "undercarriage", label: "Ходовая часть", systems: ["Ходовая"], x: 236, y: 290, text: "Опорные и поддерживающие катки, ленивцы, звёздочки и тормозные колодки." },
+];
+
+export function partsForHotspot(id: string): Part[] {
+  const spot = PART_HOTSPOTS.find((h) => h.id === id);
+  if (!spot) return [];
+  return PARTS.filter((p) => (spot.systems as string[]).includes(p.system));
+}

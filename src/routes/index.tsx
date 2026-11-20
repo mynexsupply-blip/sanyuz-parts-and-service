@@ -14,9 +14,6 @@ import {
 import { useState, type FormEvent } from "react";
 
 import heroImg from "@/assets/hero-excavator.jpg";
-import fleetImg from "@/assets/machines-fleet.jpg";
-import partsImg from "@/assets/spare-parts.jpg";
-import serviceImg from "@/assets/service-workshop.jpg";
 import { CountUp } from "@/components/site/CountUp";
 import { CtaBand } from "@/components/site/CtaBand";
 import { IndustrySolutions } from "@/components/site/IndustrySolutions";
@@ -25,7 +22,9 @@ import { MachineIcon } from "@/components/site/MachineIcon";
 import { MachineMarquee } from "@/components/site/MachineMarquee";
 import { ModelSpotlight } from "@/components/site/ModelSpotlight";
 import { PartFinder } from "@/components/site/PartFinder";
+import { PartsExplorer } from "@/components/site/PartsExplorer";
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { Showcase } from "@/components/site/Showcase";
 import { StockCard } from "@/components/site/StockCard";
 import { Button } from "@/components/ui/button";
 import { CATEGORIES, HAMMERS, PROCESS, STATS, TRUST_STATS, pluralModels, whatsappLink } from "@/lib/site-data";
@@ -51,30 +50,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const PILLARS = [
-  {
-    to: "/machines" as const,
-    eyebrow: "01 · Техника",
-    title: "Новая техника SANY",
-    text: "Экскаваторы, самосвалы, погрузчики, краны и дорожная техника — 64 модели под ваши задачи.",
-    image: fleetImg,
-  },
-  {
-    to: "/parts" as const,
-    eyebrow: "02 · Запчасти",
-    title: "Оригинальные запчасти",
-    text: "Фильтры, гидравлика, ходовая, уплотнения. Подбор по артикулу, модели или серийному номеру.",
-    image: partsImg,
-  },
-  {
-    to: "/service" as const,
-    eyebrow: "03 · Сервис",
-    title: "Сервис и ремонт",
-    text: "ТО по регламенту завода, диагностика, ремонт в сервисе или на вашем объекте.",
-    image: serviceImg,
-  },
-];
 
 const REASONS = [
   { icon: Factory, title: "Прямые поставки", text: "Работаем напрямую с заводом SANY — без посредников." },
@@ -203,39 +178,8 @@ function Index() {
           title="Полный цикл для вашей техники SANY"
           lead="От покупки машины до каждой замены фильтра — один поставщик и одна ответственность."
         />
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {PILLARS.map((p) => (
-            <Link
-              key={p.to}
-              to={p.to}
-              className="reveal group relative overflow-hidden rounded-lg border border-border bg-card shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-elegant"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  loading="lazy"
-                  width={1280}
-                  height={960}
-                  className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <span className="absolute left-4 top-4 rounded-sm bg-steel/80 px-2.5 py-1 font-mono text-xs text-steel-foreground backdrop-blur">
-                  {p.eyebrow}
-                </span>
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold">{p.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{p.text}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                  Подробнее <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </div>
-              <span
-                className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-primary transition-transform duration-500 group-hover:scale-x-100"
-                aria-hidden
-              />
-            </Link>
-          ))}
+        <div className="mt-10">
+          <Showcase />
         </div>
       </section>
 
@@ -330,6 +274,20 @@ function Index() {
             Узнать наличие <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </span>
         </a>
+      </section>
+
+      {/* Parts blueprint */}
+      <section className="border-t border-border">
+        <div className="container-site py-16 md:py-24">
+          <SectionHeading
+            eyebrow="Запчасти по узлам"
+            title="Нажмите на узел — покажем, что есть на складе"
+            lead="Выберите систему машины: двигатель, гидравлику, ходовую или ковш — и перейдите к нужным деталям."
+          />
+          <div className="mt-10">
+            <PartsExplorer />
+          </div>
+        </div>
       </section>
 
       {/* Industries */}

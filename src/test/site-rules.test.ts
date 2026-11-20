@@ -94,3 +94,15 @@ describe("industries", () => {
     expect(INDUSTRIES.flatMap((i) => i.kinds).every((k) => slugs.has(k))).toBe(true);
   });
 });
+
+describe("machine blueprint hotspots", () => {
+  it("every hotspot opens at least one part from the catalog", async () => {
+    const { PART_HOTSPOTS, partsForHotspot } = await import("@/lib/site-data");
+    for (const h of PART_HOTSPOTS) expect(partsForHotspot(h.id).length).toBeGreaterThan(0);
+  });
+  it("engine node shows both engine parts and filters", async () => {
+    const { partsForHotspot } = await import("@/lib/site-data");
+    const systems = new Set(partsForHotspot("engine").map((p) => p.system));
+    expect(systems).toEqual(new Set(["Двигатель", "Фильтры"]));
+  });
+});
