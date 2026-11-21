@@ -8,6 +8,7 @@ import serviceImg from "@/assets/service-workshop.jpg";
 import partsImg from "@/assets/spare-parts.jpg";
 import { SHOWCASE } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n/context";
 
 const IMAGES: Record<(typeof SHOWCASE)[number]["id"], string> = {
   machines: fleetImg,
@@ -27,6 +28,7 @@ const DURATION = 7000;
 
 /** Numbered expanding panels; auto-advances until the visitor takes over. */
 export function Showcase() {
+  const { t } = useT();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -78,22 +80,22 @@ export function Showcase() {
                 onClick={() => setActive(i)}
                 onMouseEnter={() => setActive(i)}
                 className="absolute inset-0 flex items-center pl-14 text-left font-display font-bold transition-colors hover:bg-primary/30 md:items-end md:justify-center md:pb-8 md:pl-0"
-                aria-label={`${num}. ${s.title}`}
+                aria-label={`${num}. ${t(s.title)}`}
               >
-                <span className="md:rotate-180 md:[writing-mode:vertical-rl] md:text-lg">{s.title}</span>
+                <span className="md:rotate-180 md:[writing-mode:vertical-rl] md:text-lg">{t(s.title)}</span>
               </button>
             )}
 
             {on && (
               <div className="animate-rise absolute inset-x-0 bottom-0 p-5 md:max-w-xl md:p-10">
-                <p className="eyebrow text-primary-glow">{s.eyebrow}</p>
-                <h3 className="text-shadow-hero mt-2 text-3xl font-bold leading-tight md:text-5xl">{s.title}</h3>
-                <p className="mt-3 max-w-md text-sm text-steel-foreground/85 md:text-base">{s.text}</p>
+                <p className="eyebrow text-primary-glow">{t(s.eyebrow)}</p>
+                <h3 className="text-shadow-hero mt-2 text-3xl font-bold leading-tight md:text-5xl">{t(s.title)}</h3>
+                <p className="mt-3 max-w-md text-sm text-steel-foreground/85 md:text-base">{t(s.text)}</p>
                 <Link
                   to={LINKS[s.id]}
                   className="mt-6 inline-flex items-center gap-3 rounded-sm bg-primary px-5 py-3 text-sm font-bold uppercase tracking-wider text-primary-foreground transition-colors hover:bg-primary-glow"
                 >
-                  {s.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  {t(s.cta)} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
             )}

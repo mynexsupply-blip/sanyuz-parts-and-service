@@ -5,8 +5,10 @@ import { MessageCircle, Send } from "lucide-react";
 import { CATEGORIES, CONTACTS, NAV, whatsappLink } from "@/lib/site-data";
 import { MachineIcon } from "./MachineIcon";
 import { Logo } from "./Logo";
+import { useT } from "@/lib/i18n/context";
 
 export function Footer() {
+  const { t } = useT();
   return (
     <footer className="bg-steel text-steel-foreground">
       <div className="hazard-stripe h-2 opacity-90" aria-hidden />
@@ -14,11 +16,11 @@ export function Footer() {
         <div className="space-y-4">
           <Logo tone="light" />
           <p className="max-w-sm text-sm text-steel-muted">
-            Поставщик техники и оригинальных запчастей SANY в Узбекистане. Склад и сервис в Ташкенте.
+            {t("Поставщик техники и оригинальных запчастей SANY в Узбекистане. Склад и сервис в Ташкенте.")}
           </p>
           <div className="flex gap-2">
             <a
-              href={whatsappLink("Здравствуйте!")}
+              href={whatsappLink(t("Здравствуйте!"))}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
@@ -38,19 +40,19 @@ export function Footer() {
           </div>
         </div>
         <div>
-          <p className="eyebrow mb-4 text-steel-muted">Разделы</p>
+          <p className="eyebrow mb-4 text-steel-muted">{t("Разделы")}</p>
           <ul className="space-y-2.5">
             {NAV.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className="text-sm font-semibold hover:text-primary-glow">
-                  {item.label}
+                  {t(item.label)}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <p className="eyebrow mb-4 text-steel-muted">Связь</p>
+          <p className="eyebrow mb-4 text-steel-muted">{t("Связь")}</p>
           <ul className="space-y-2.5 text-sm">
             <li>
               <a href={CONTACTS.phoneHref} className="font-mono hover:text-primary-glow">
@@ -62,8 +64,8 @@ export function Footer() {
                 {CONTACTS.email}
               </a>
             </li>
-            <li className="text-steel-muted">{CONTACTS.city}</li>
-            <li className="text-steel-muted">{CONTACTS.hours}</li>
+            <li className="text-steel-muted">{t(CONTACTS.city)}</li>
+            <li className="text-steel-muted">{t(CONTACTS.hours)}</li>
           </ul>
         </div>
       </div>
@@ -79,7 +81,7 @@ export function Footer() {
       </div>
       <div className="border-t border-steel-border">
         <div className="container-site flex flex-col gap-2 py-5 text-xs text-steel-muted md:flex-row md:justify-between">
-          <span>© {new Date().getFullYear()} Sanyuz. Все права защищены.</span>
+          <span>© {new Date().getFullYear()} Sanyuz. {t("Все права защищены.")}</span>
           <span>sanyuz.uz</span>
         </div>
       </div>

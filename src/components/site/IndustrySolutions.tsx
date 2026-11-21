@@ -7,6 +7,7 @@ import miningImg from "@/assets/industry-mining.jpg";
 import roadsImg from "@/assets/industry-roads.jpg";
 import { CATEGORIES, INDUSTRIES } from "@/lib/site-data";
 import { MachineIcon } from "./MachineIcon";
+import { useT } from "@/lib/i18n/context";
 
 const IMAGES: Record<string, string> = {
   mining: miningImg,
@@ -17,6 +18,7 @@ const IMAGES: Record<string, string> = {
 
 /** Solutions by industry: tall photo cards with the machine types each industry needs. */
 export function IndustrySolutions() {
+  const { t } = useT();
   return (
     <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4">
       {INDUSTRIES.map((ind, i) => (
@@ -26,7 +28,7 @@ export function IndustrySolutions() {
         >
           <img
             src={IMAGES[ind.slug]}
-            alt={ind.name}
+            alt={t(ind.name)}
             loading="lazy"
             width={1024}
             height={1280}
@@ -39,10 +41,10 @@ export function IndustrySolutions() {
           </span>
 
           <div className="p-5 pt-16 md:p-6 md:pt-16">
-            <h3 className="text-xl font-bold leading-tight lg:text-[1.4rem]">{ind.name}</h3>
+            <h3 className="text-xl font-bold leading-tight lg:text-[1.4rem]">{t(ind.name)}</h3>
             <div className="grid transition-[grid-template-rows] duration-500 lg:grid-rows-[0fr] lg:group-hover:grid-rows-[1fr] lg:group-focus-within:grid-rows-[1fr]">
               <p className="overflow-hidden text-sm text-steel-foreground/85">
-                <span className="block pt-2">{ind.text}</span>
+                <span className="block pt-2">{t(ind.text)}</span>
               </p>
             </div>
             <ul className="mt-4 flex flex-wrap gap-1.5">
@@ -53,11 +55,11 @@ export function IndustrySolutions() {
                     <Link
                       to="/machines"
                       hash={k}
-                      title={cat?.name}
+                      title={t(cat?.name ?? "")}
                       className="inline-flex items-center gap-1.5 rounded-sm border border-steel-foreground/25 bg-steel/60 px-2 py-1 text-xs font-semibold backdrop-blur transition-colors hover:border-primary-glow hover:bg-primary hover:text-primary-foreground"
                     >
                       <MachineIcon kind={k} className="size-5 shrink-0" />
-                      {cat?.name}
+                      {t(cat?.name ?? "")}
                     </Link>
                   </li>
                 );
@@ -68,7 +70,7 @@ export function IndustrySolutions() {
               hash={ind.kinds[0] ?? ""}
               className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-glow"
             >
-              Подобрать технику
+              {t("Подобрать технику")}
               <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           </div>

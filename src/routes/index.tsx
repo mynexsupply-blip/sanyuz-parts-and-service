@@ -27,8 +27,9 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { Showcase } from "@/components/site/Showcase";
 import { StockCard } from "@/components/site/StockCard";
 import { Button } from "@/components/ui/button";
-import { CATEGORIES, HAMMERS, PROCESS, STATS, TRUST_STATS, pluralModels, whatsappLink } from "@/lib/site-data";
+import { CATEGORIES, HAMMERS, PROCESS, STATS, TRUST_STATS, whatsappLink } from "@/lib/site-data";
 import { trackSpotlight } from "@/lib/spotlight";
+import { useT } from "@/lib/i18n/context";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -68,6 +69,7 @@ const QUICK = [
 ];
 
 function Index() {
+  const { t, plural } = useT();
   const navigate = useNavigate();
   const [q, setQ] = useState("");
 
@@ -84,7 +86,7 @@ function Index() {
       <section className="relative isolate overflow-hidden bg-steel text-steel-foreground">
         <img
           src={heroImg}
-          alt="Экскаватор SANY в карьере на закате"
+          alt={t("Экскаватор SANY в карьере на закате")}
           className="animate-kenburns absolute inset-0 -z-10 size-full object-cover object-[78%_center] md:object-[65%_center]"
           width={1920}
           height={1088}
@@ -97,14 +99,13 @@ function Index() {
                 <span className="animate-ping-soft absolute inset-0 rounded-full bg-primary-glow" />
                 <span className="relative size-2 rounded-full bg-primary-glow" />
               </span>
-              Техника · запчасти · сервис
+              {t("Техника · запчасти · сервис")}
             </p>
             <h1 className="animate-rise text-shadow-hero mt-5 max-w-3xl text-[2.1rem] font-bold leading-[1.05] md:text-6xl">
-              Поставщик техники и запчастей <span className="text-primary-glow">SANY</span> в Узбекистане
+              {t("Поставщик техники и запчастей")} <span className="text-primary-glow">SANY</span> {t("в Узбекистане")}
             </h1>
             <p className="animate-rise text-shadow-hero mt-5 max-w-xl text-base text-steel-foreground/85 md:text-lg">
-              Подбор по каталожному номеру, модели или серийному номеру. Склад в Ташкенте — отгрузка день в
-              день по подтверждённым позициям.
+              {t("Подбор по каталожному номеру, модели или серийному номеру. Склад в Ташкенте — отгрузка день в день по подтверждённым позициям.")}
             </p>
 
             <form
@@ -113,7 +114,7 @@ function Index() {
               role="search"
             >
               <label htmlFor="hero-search" className="sr-only">
-                Поиск запчасти
+                {t("Поиск запчасти")}
               </label>
               <div className="flex flex-1 items-center gap-2 rounded-sm bg-card px-3 text-card-foreground">
                 <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
@@ -121,17 +122,17 @@ function Index() {
                   id="hero-search"
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  placeholder="Артикул, деталь или модель — SY215C"
+                  placeholder={t("Артикул, деталь или модель — SY215C")}
                   className="h-12 w-full bg-transparent font-mono text-sm outline-none placeholder:text-muted-foreground"
                   maxLength={60}
                 />
               </div>
               <Button type="submit" variant="hero" size="xl">
-                Найти деталь
+                {t("Найти деталь")}
               </Button>
             </form>
 
-            <nav className="animate-rise mt-4 flex flex-wrap gap-2" aria-label="Быстрый старт">
+            <nav className="animate-rise mt-4 flex flex-wrap gap-2" aria-label={t("Быстрый старт")}>
               {QUICK.map((qk) => (
                 <Link
                   key={qk.label}
@@ -139,7 +140,7 @@ function Index() {
                   className="group inline-flex items-center gap-2 rounded-full border border-steel-foreground/20 bg-steel/50 px-3.5 py-2 text-sm font-semibold backdrop-blur-md transition-colors hover:border-primary-glow hover:bg-primary"
                 >
                   <qk.icon className="size-4 text-primary-glow group-hover:text-primary-foreground" />
-                  {qk.label}
+                  {t(qk.label)}
                 </Link>
               ))}
             </nav>
@@ -158,11 +159,11 @@ function Index() {
                 key={s.label}
                 className={`py-5 md:py-7 ${i % 2 === 1 ? "pl-5 md:pl-8" : ""} ${i > 0 ? "md:border-l md:border-steel-border md:pl-8" : ""} ${i < 2 ? "border-b border-steel-border md:border-b-0" : ""}`}
               >
-                <dt className="sr-only">{s.label}</dt>
+                <dt className="sr-only">{t(s.label)}</dt>
                 <dd className="font-display text-2xl font-bold md:text-3xl">
-                  <CountUp value={s.value} />
+                  <CountUp key={t(s.value)} value={t(s.value)} />
                 </dd>
-                <dd className="mt-1 text-xs text-steel-muted md:text-sm">{s.label}</dd>
+                <dd className="mt-1 text-xs text-steel-muted md:text-sm">{t(s.label)}</dd>
               </div>
             ))}
           </dl>
@@ -174,9 +175,9 @@ function Index() {
       {/* Pillars */}
       <section className="container-site py-16 md:py-24">
         <SectionHeading
-          eyebrow="Что мы делаем"
-          title="Полный цикл для вашей техники SANY"
-          lead="От покупки машины до каждой замены фильтра — один поставщик и одна ответственность."
+          eyebrow={t("Что мы делаем")}
+          title={t("Полный цикл для вашей техники SANY")}
+          lead={t("От покупки машины до каждой замены фильтра — один поставщик и одна ответственность.")}
         />
         <div className="mt-10">
           <Showcase />
@@ -199,9 +200,9 @@ function Index() {
         <div className="container-site relative pb-24 pt-16 md:pb-28 md:pt-20">
           <SectionHeading
             tone="light"
-            eyebrow="Подбор запчастей"
-            title="Введите серийный номер — покажем точный список узлов"
-            lead="Мы исключаем неопределённость при поставке критически важных деталей: подбираем строго по конфигурации вашей машины."
+            eyebrow={t("Подбор запчастей")}
+            title={t("Введите серийный номер — покажем точный список узлов")}
+            lead={t("Мы исключаем неопределённость при поставке критически важных деталей: подбираем строго по конфигурации вашей машины.")}
           />
           <div className="mt-10">
             <PartFinder />
@@ -213,13 +214,13 @@ function Index() {
       <section className="container-site py-16 md:py-24">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
-            eyebrow="Каталог"
-            title="Техника по типам машин"
-            lead="16 типов машин SANY — от мини-экскаваторов до проходческих комбайнов."
+            eyebrow={t("Каталог")}
+            title={t("Техника по типам машин")}
+            lead={t("16 типов машин SANY — от мини-экскаваторов до проходческих комбайнов.")}
           />
           <Button asChild variant="outline" size="lg">
             <Link to="/machines">
-              Весь каталог <ArrowRight />
+              {t("Весь каталог")} <ArrowRight />
             </Link>
           </Button>
         </div>
@@ -240,14 +241,14 @@ function Index() {
                 className="h-14 w-14 text-primary transition-transform duration-500 group-hover:translate-x-2 group-hover:animate-idle group-hover:text-primary-glow sm:h-20 sm:w-20"
               />
               <div className="flex-1">
-                <h3 className="text-sm font-bold leading-snug sm:text-lg">{c.name}</h3>
+                <h3 className="text-sm font-bold leading-snug sm:text-lg">{t(c.name)}</h3>
                 <p className="mt-1.5 hidden text-sm text-muted-foreground group-hover:text-steel-muted sm:block">
-                  {c.summary}
+                  {t(c.summary)}
                 </p>
               </div>
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs text-muted-foreground group-hover:text-steel-muted">
-                  {pluralModels(c.count)}
+                  {plural(c.count)}
                 </span>
                 <ArrowRight className="size-4 text-primary transition-transform group-hover:translate-x-1 group-hover:text-primary-glow" />
               </div>
@@ -256,7 +257,7 @@ function Index() {
         </div>
 
         <a
-          href={whatsappLink("Здравствуйте! Интересуют гидромолоты / адаптеры SANY.")}
+          href={whatsappLink(t("Здравствуйте! Интересуют гидромолоты / адаптеры SANY."))}
           target="_blank"
           rel="noopener noreferrer"
           onPointerMove={trackSpotlight}
@@ -266,12 +267,12 @@ function Index() {
             <MachineIcon kind="hammers" className="size-14 group-hover:animate-idle" />
           </span>
           <span className="flex-1">
-            <span className="eyebrow text-primary-glow">Навесное оборудование</span>
-            <span className="mt-1 block font-display text-xl font-bold md:text-2xl">{HAMMERS.name}</span>
-            <span className="mt-1 block text-sm text-steel-muted">{HAMMERS.summary}</span>
+            <span className="eyebrow text-primary-glow">{t("Навесное оборудование")}</span>
+            <span className="mt-1 block font-display text-xl font-bold md:text-2xl">{t(HAMMERS.name)}</span>
+            <span className="mt-1 block text-sm text-steel-muted">{t(HAMMERS.summary)}</span>
           </span>
           <span className="inline-flex items-center gap-2 font-semibold text-primary-glow">
-            Узнать наличие <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            {t("Узнать наличие")} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </span>
         </a>
       </section>
@@ -280,9 +281,9 @@ function Index() {
       <section className="border-t border-border">
         <div className="container-site py-16 md:py-24">
           <SectionHeading
-            eyebrow="Запчасти по узлам"
-            title="Нажмите на узел — покажем, что есть на складе"
-            lead="Выберите систему машины: двигатель, гидравлику, ходовую или ковш — и перейдите к нужным деталям."
+            eyebrow={t("Запчасти по узлам")}
+            title={t("Нажмите на узел — покажем, что есть на складе")}
+            lead={t("Выберите систему машины: двигатель, гидравлику, ходовую или ковш — и перейдите к нужным деталям.")}
           />
           <div className="mt-10">
             <PartsExplorer />
@@ -294,9 +295,9 @@ function Index() {
       <section className="border-t border-border">
         <div className="container-site py-16 md:py-24">
           <SectionHeading
-            eyebrow="Решения по отраслям"
-            title="Техника под вашу задачу"
-            lead="Подбираем комплект машин под отрасль — и обслуживаем весь парк одним договором."
+            eyebrow={t("Решения по отраслям")}
+            title={t("Техника под вашу задачу")}
+            lead={t("Подбираем комплект машин под отрасль — и обслуживаем весь парк одним договором.")}
           />
           <div className="mt-10">
             <IndustrySolutions />
@@ -308,9 +309,9 @@ function Index() {
       <section className="border-t border-border bg-secondary/60">
         <div className="container-site py-16 md:py-24">
           <SectionHeading
-            eyebrow="Модельный ряд"
-            title="Популярные модели SANY"
-            lead="Выберите машину — покажем ключевые характеристики и подскажем цену и сроки поставки."
+            eyebrow={t("Модельный ряд")}
+            title={t("Популярные модели SANY")}
+            lead={t("Выберите машину — покажем ключевые характеристики и подскажем цену и сроки поставки.")}
           />
           <div className="mt-10">
             <ModelSpotlight />
@@ -322,15 +323,15 @@ function Index() {
 
       {/* Process */}
       <section className="container-site pb-16 md:pb-24 [view-timeline-name:--process]">
-        <SectionHeading eyebrow="Как мы работаем" title="От заявки до отгрузки — за один день" />
+        <SectionHeading eyebrow={t("Как мы работаем")} title={t("От заявки до отгрузки — за один день")} />
         <ol className="mt-12 grid gap-10 md:grid-cols-4 md:gap-8">
           {PROCESS.map((p, i) => (
             <li key={p.title} className="reveal">
               <span className="font-display text-6xl font-bold leading-none text-outline [--stroke:var(--primary)]">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-4 text-lg font-bold">{p.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{p.text}</p>
+              <h3 className="mt-4 text-lg font-bold">{t(p.title)}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{t(p.text)}</p>
             </li>
           ))}
         </ol>
@@ -344,7 +345,7 @@ function Index() {
       {/* Reasons — bento */}
       <section className="border-t border-border bg-secondary/60">
         <div className="container-site py-16 md:py-24">
-          <SectionHeading eyebrow="Почему Sanyuz" title="Надёжность, на которую можно опереться" />
+          <SectionHeading eyebrow={t("Почему Sanyuz")} title={t("Надёжность, на которую можно опереться")} />
           <dl className="mt-10 grid gap-4 md:grid-cols-4 md:grid-rows-2">
             {clients && (
               <div className="reveal relative overflow-hidden rounded-lg bg-gradient-primary p-7 text-primary-foreground shadow-elegant md:col-span-2 md:row-span-2 md:p-10">
@@ -352,34 +353,34 @@ function Index() {
                   kind="excavators"
                   className="absolute -bottom-8 -right-6 h-56 w-56 opacity-20 md:h-72 md:w-72"
                 />
-                <dt className="sr-only">{clients.label}</dt>
+                <dt className="sr-only">{t(clients.label)}</dt>
                 <dd className="relative font-display text-7xl font-bold leading-none md:text-8xl">
-                  <CountUp value={clients.value} />
+                  <CountUp key={t(clients.value)} value={t(clients.value)} />
                 </dd>
-                <dd className="relative mt-3 text-lg font-semibold">{clients.label}</dd>
+                <dd className="relative mt-3 text-lg font-semibold">{t(clients.label)}</dd>
                 <dd className="relative mt-3 max-w-xs text-sm opacity-90">
-                  Строительные, дорожные и горнодобывающие компании по всему Узбекистану.
+                  {t("Строительные, дорожные и горнодобывающие компании по всему Узбекистану.")}
                 </dd>
               </div>
             )}
             {stock && (
               <div className="reveal rounded-lg bg-steel p-6 text-steel-foreground">
-                <dt className="sr-only">{stock.label}</dt>
+                <dt className="sr-only">{t(stock.label)}</dt>
                 <Warehouse className="size-6 text-primary-glow" aria-hidden />
                 <dd className="mt-4 font-display text-4xl font-bold">
-                  <CountUp value={stock.value} />
+                  <CountUp key={t(stock.value)} value={t(stock.value)} />
                 </dd>
-                <dd className="mt-1 text-sm text-steel-muted">{stock.label}</dd>
+                <dd className="mt-1 text-sm text-steel-muted">{t(stock.label)}</dd>
               </div>
             )}
             {accuracy && (
               <div className="reveal rounded-lg border border-border bg-card p-6">
-                <dt className="sr-only">{accuracy.label}</dt>
+                <dt className="sr-only">{t(accuracy.label)}</dt>
                 <BadgeCheck className="size-6 text-primary" aria-hidden />
                 <dd className="mt-4 font-display text-4xl font-bold text-primary">
-                  <CountUp value={accuracy.value} />
+                  <CountUp key={t(accuracy.value)} value={t(accuracy.value)} />
                 </dd>
-                <dd className="mt-1 text-sm text-muted-foreground">{accuracy.label}</dd>
+                <dd className="mt-1 text-sm text-muted-foreground">{t(accuracy.label)}</dd>
                 <dd className="mt-4 h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
                   <span className="block h-full w-[99.8%] rounded-full bg-gradient-primary" />
                 </dd>
@@ -391,11 +392,11 @@ function Index() {
                   <Clock className="size-7" aria-hidden />
                 </span>
                 <div>
-                  <dt className="sr-only">{reply.label}</dt>
+                  <dt className="sr-only">{t(reply.label)}</dt>
                   <dd className="font-display text-4xl font-bold">
-                    <CountUp value={reply.value} />
+                    <CountUp key={t(reply.value)} value={t(reply.value)} />
                   </dd>
-                  <dd className="mt-1 text-sm text-muted-foreground">{reply.label}</dd>
+                  <dd className="mt-1 text-sm text-muted-foreground">{t(reply.label)}</dd>
                 </div>
               </div>
             )}
@@ -411,8 +412,8 @@ function Index() {
                   <r.icon className="size-5" />
                 </span>
                 <div>
-                  <h3 className="font-display text-base font-semibold">{r.title}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{r.text}</p>
+                  <h3 className="font-display text-base font-semibold">{t(r.title)}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{t(r.text)}</p>
                 </div>
               </div>
             ))}

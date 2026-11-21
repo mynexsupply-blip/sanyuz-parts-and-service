@@ -4,12 +4,14 @@ import { useState } from "react";
 
 import { PART_HOTSPOTS, partsForHotspot, whatsappLink } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/i18n/context";
 
 const W = 640;
 const H = 360;
 
 /** Blueprint of an excavator with clickable nodes that open matching parts. */
 export function PartsExplorer() {
+  const { t } = useT();
   const [activeId, setActiveId] = useState(PART_HOTSPOTS[0]?.id ?? "");
   const index = Math.max(
     0,
@@ -30,7 +32,7 @@ export function PartsExplorer() {
           aria-hidden
         />
         <div className="relative flex items-center justify-between px-5 pt-5 font-mono text-[0.65rem] uppercase tracking-widest text-steel-muted md:px-7">
-          <span>Схема узлов · гусеничный экскаватор</span>
+          <span>{t("Схема узлов · гусеничный экскаватор")}</span>
           <span className="hidden sm:inline">
             {String(index + 1).padStart(2, "0")} / {String(PART_HOTSPOTS.length).padStart(2, "0")}
           </span>
@@ -99,7 +101,7 @@ export function PartsExplorer() {
                 type="button"
                 onClick={() => setActiveId(h.id)}
                 aria-pressed={on}
-                aria-label={h.label}
+                aria-label={t(h.label)}
                 className="absolute -translate-x-1/2 -translate-y-1/2"
                 style={{ left: `${(h.x / W) * 100}%`, top: `${(h.y / H) * 100}%` }}
               >
@@ -123,9 +125,9 @@ export function PartsExplorer() {
       {/* Panel */}
       {spot && (
         <div key={spot.id} className="flex flex-col p-6 md:p-8">
-          <p className="eyebrow text-primary-glow">Узел {String(index + 1).padStart(2, "0")}</p>
-          <h3 className="animate-rise mt-2 text-2xl font-bold md:text-3xl">{spot.label}</h3>
-          <p className="animate-rise mt-3 text-sm text-steel-muted">{spot.text}</p>
+          <p className="eyebrow text-primary-glow">{t("Узел")} {String(index + 1).padStart(2, "0")}</p>
+          <h3 className="animate-rise mt-2 text-2xl font-bold md:text-3xl">{t(spot.label)}</h3>
+          <p className="animate-rise mt-3 text-sm text-steel-muted">{t(spot.text)}</p>
 
           <ul className="mt-6 divide-y divide-steel-border border-y border-steel-border">
             {parts.map((p, i) => (
@@ -135,7 +137,7 @@ export function PartsExplorer() {
                 style={{ animationDelay: `${i * 70}ms` }}
               >
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold">{p.name}</p>
+                  <p className="truncate text-sm font-semibold">{t(p.name)}</p>
                   <p className="font-mono text-xs text-steel-muted">{p.sku}</p>
                 </div>
                 <span
@@ -144,12 +146,12 @@ export function PartsExplorer() {
                     p.inStock ? "bg-primary/20 text-primary-glow" : "bg-steel-border text-steel-muted",
                   )}
                 >
-                  {p.inStock ? "В наличии" : "Под заказ"}
+                  {p.inStock ? t("В наличии") : t("Под заказ")}
                 </span>
               </li>
             ))}
           </ul>
-          <p className="mt-2 font-mono text-[0.65rem] text-steel-muted">Позиции показаны для примера</p>
+          <p className="mt-2 font-mono text-[0.65rem] text-steel-muted">{t("Позиции показаны для примера")}</p>
 
           <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row lg:flex-col xl:flex-row">
             <Link
@@ -157,15 +159,15 @@ export function PartsExplorer() {
               search={{ system: spot.systems[0] }}
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-glow"
             >
-              Все запчасти узла <ArrowRight className="size-4" />
+              {t("Все запчасти узла")} <ArrowRight className="size-4" />
             </Link>
             <a
-              href={whatsappLink(`Здравствуйте! Нужны запчасти: ${spot.label}. Модель/серийный номер: `)}
+              href={whatsappLink(t("Здравствуйте! Нужны запчасти: {node}. Модель/серийный номер: ", { node: t(spot.label) }))}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm border border-steel-border px-4 py-3 text-sm font-semibold transition-colors hover:border-primary-glow"
             >
-              <MessageCircle className="size-4" /> Спросить менеджера
+              <MessageCircle className="size-4" /> {t("Спросить менеджера")}
             </a>
           </div>
         </div>

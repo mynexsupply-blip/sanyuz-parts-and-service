@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CATEGORIES, MACHINES, SPOTLIGHT_MODELS, whatsappLink, type Machine, type MachineKind } from "@/lib/site-data";
 import { MachineIcon } from "./MachineIcon";
+import { useT } from "@/lib/i18n/context";
 
 const MODELS = SPOTLIGHT_MODELS.map((m) => MACHINES.find((x) => x.model === m)).filter(
   (m): m is Machine => Boolean(m),
@@ -25,22 +26,23 @@ const BUCKET_LABEL: Partial<Record<MachineKind, string>> = {
 
 /** Interactive tabs with specs of popular SANY models. */
 export function ModelSpotlight() {
+  const { t } = useT();
   const [sel, setSel] = useState(0);
   const m = MODELS[sel]!;
   const cat = CATEGORIES.find((c) => c.slug === m.category);
   const power = parseFloat(m.power);
 
   const specs = [
-    { label: WEIGHT_LABEL[m.category] ?? "Масса", value: m.weight },
-    { label: "Двигатель", value: m.engine },
-    { label: BUCKET_LABEL[m.category] ?? "Параметр", value: m.bucket.replace(/^стрела\s*/, "") },
+    { label: t(WEIGHT_LABEL[m.category] ?? "Масса"), value: t(m.weight) },
+    { label: t("Двигатель"), value: m.engine },
+    { label: t(BUCKET_LABEL[m.category] ?? "Параметр"), value: t(m.bucket).replace(/^(стрела|strela|boom)\s*/i, "") },
   ];
 
   return (
     <div className="grid gap-5 lg:grid-cols-[17rem_1fr]">
       <div
         role="tablist"
-        aria-label="Популярные модели"
+        aria-label={t("Популярные модели")}
         className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0"
       >
         {MODELS.map((x, i) => {
@@ -81,9 +83,9 @@ export function ModelSpotlight() {
 
         <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
           <div key={m.model} className="animate-rise">
-            <p className="eyebrow text-primary-glow">{cat?.name}</p>
+            <p className="eyebrow text-primary-glow">{t(cat?.name ?? "")}</p>
             <h3 className="mt-2 text-4xl font-bold md:text-5xl">{m.model}</h3>
-            <p className="mt-2 text-steel-muted">{m.note}</p>
+            <p className="mt-2 text-steel-muted">{t(m.note)}</p>
           </div>
           <MachineIcon
             key={`icon-${m.model}`}
@@ -95,16 +97,16 @@ export function ModelSpotlight() {
         <dl className="relative mt-8 grid gap-px overflow-hidden rounded-md bg-steel-border sm:grid-cols-3">
           {specs.map((s) => (
             <div key={s.label} className="bg-steel/95 p-4">
-              <dt className="eyebrow text-[0.65rem] text-steel-muted">{s.label}</dt>
-              <dd className="mt-1 font-display text-lg font-semibold">{s.value}</dd>
+              <dt className="eyebrow text-[0.65rem] text-steel-muted">{t(s.label)}</dt>
+              <dd className="mt-1 font-display text-lg font-semibold">{t(s.value)}</dd>
             </div>
           ))}
         </dl>
 
         <div className="relative mt-6">
           <div className="flex items-baseline justify-between">
-            <span className="eyebrow text-[0.65rem] text-steel-muted">Мощность</span>
-            <span className="font-display text-lg font-semibold">{m.power}</span>
+            <span className="eyebrow text-[0.65rem] text-steel-muted">{t("Мощность")}</span>
+            <span className="font-display text-lg font-semibold">{t(m.power)}</span>
           </div>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-steel-border">
             <div
@@ -117,16 +119,16 @@ export function ModelSpotlight() {
         <div className="relative mt-8 flex flex-col gap-3 sm:flex-row">
           <Button asChild variant="hero" size="xl">
             <a
-              href={whatsappLink(`Здравствуйте! Интересует цена и наличие SANY ${m.model}.`)}
+              href={whatsappLink(t("Здравствуйте! Интересует цена и наличие SANY {model}.", { model: m.model }))}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <MessageCircle /> Узнать цену {m.model}
+              <MessageCircle /> {t("Узнать цену {model}", { model: m.model })}
             </a>
           </Button>
           <Button asChild variant="steel" size="xl">
             <Link to="/machines" hash={m.category}>
-              Все модели <ArrowRight />
+              {t("Все модели")} <ArrowRight />
             </Link>
           </Button>
         </div>

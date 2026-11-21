@@ -4,6 +4,7 @@ import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { RequestForm } from "@/components/site/RequestForm";
 import { CONTACTS } from "@/lib/site-data";
+import { useT } from "@/lib/i18n/context";
 
 export const Route = createFileRoute("/contacts")({
   head: () => ({
@@ -33,17 +34,18 @@ const CHANNELS = [
 ];
 
 function ContactsPage() {
+  const { t } = useT();
   return (
     <>
       <PageHero
-        eyebrow="Контакты"
-        title="Оставьте заявку — ответим в течение дня"
-        lead="Пришлите артикул, модель или серийный номер машины. Подберём запчасть, рассчитаем ТО или подготовим предложение по технике."
+        eyebrow={t("Контакты")}
+        title={t("Оставьте заявку — ответим в течение дня")}
+        lead={t("Пришлите артикул, модель или серийный номер машины. Подберём запчасть, рассчитаем ТО или подготовим предложение по технике.")}
       />
 
       <section className="container-site grid gap-10 py-14 md:grid-cols-[1.3fr_1fr] md:py-20">
         <div className="rounded-lg border border-border bg-card p-5 shadow-card md:p-8">
-          <h2 className="text-xl font-bold md:text-2xl">Заявка</h2>
+          <h2 className="text-xl font-bold md:text-2xl">{t("Заявка")}</h2>
           <div className="mt-6">
             <RequestForm />
           </div>
@@ -62,31 +64,31 @@ function ContactsPage() {
                 <c.icon className="size-5" />
               </span>
               <span>
-                <span className="eyebrow block text-[0.65rem] text-muted-foreground">{c.label}</span>
-                <span className="font-display text-base font-semibold">{c.value}</span>
+                <span className="eyebrow block text-[0.65rem] text-muted-foreground">{t(c.label)}</span>
+                <span className="font-display text-base font-semibold">{t(c.value)}</span>
               </span>
             </a>
           ))}
           <div className="rounded-lg bg-steel p-6 text-steel-foreground">
             <p className="flex items-center gap-3">
-              <MapPin className="size-5 text-primary-glow" /> {CONTACTS.city}
+              <MapPin className="size-5 text-primary-glow" /> {t(CONTACTS.city)}
             </p>
             <p className="mt-3 flex items-center gap-3">
-              <Clock className="size-5 text-primary-glow" /> {CONTACTS.hours}
+              <Clock className="size-5 text-primary-glow" /> {t(CONTACTS.hours)}
             </p>
-            <p className="mt-4 text-sm text-steel-muted">Склад и сервисный центр — в Ташкенте. Доставка по всему Узбекистану.</p>
+            <p className="mt-4 text-sm text-steel-muted">{t("Склад и сервисный центр — в Ташкенте. Доставка по всему Узбекистану.")}</p>
           </div>
         </aside>
       </section>
 
       <section className="container-site pb-16 md:pb-24">
-        <h2 className="text-2xl font-bold md:text-3xl">Мы на карте</h2>
+        <h2 className="text-2xl font-bold md:text-3xl">{t("Мы на карте")}</h2>
         <p className="mt-2 text-muted-foreground">
-          Офис и склад в Ташкенте. Приезжайте или оставьте заявку — подберём технику и запчасти.
+          {t("Офис и склад в Ташкенте. Приезжайте или оставьте заявку — подберём технику и запчасти.")}
         </p>
         <div className="mt-6 overflow-hidden rounded-lg border border-border shadow-card">
           <iframe
-            title="Sanyuz на карте Ташкента"
+            title={t("Sanyuz на карте Ташкента")}
             src="https://maps.google.com/maps?q=%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82&z=11&output=embed"
             className="block h-80 w-full md:h-[28rem]"
             loading="lazy"

@@ -13,9 +13,11 @@ import {
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { CATEGORIES, MACHINES, NAV, PARTS } from "@/lib/site-data";
 import { MachineIcon } from "./MachineIcon";
+import { useT } from "@/lib/i18n/context";
 
 /** Site-wide search over models, machine types, parts and pages (Ctrl/⌘ + K). */
 export function SiteSearch({ compact = false }: { compact?: boolean }) {
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -42,7 +44,7 @@ export function SiteSearch({ compact = false }: { compact?: boolean }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Поиск по сайту"
+        aria-label={t("Поиск по сайту")}
         className={
           compact
             ? "grid size-9 place-items-center rounded-md text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
@@ -52,7 +54,7 @@ export function SiteSearch({ compact = false }: { compact?: boolean }) {
         <Search className="size-4" />
         {!compact && (
           <>
-            <span className="hidden xl:inline">Модель, артикул…</span>
+            <span className="hidden xl:inline">{t("Модель, артикул…")}</span>
             <kbd className="hidden rounded-sm border border-border bg-muted px-1.5 font-mono text-[0.65rem] xl:inline">
               Ctrl K
             </kbd>
@@ -61,56 +63,56 @@ export function SiteSearch({ compact = false }: { compact?: boolean }) {
       </button>
 
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <DialogTitle className="sr-only">Поиск по сайту</DialogTitle>
-        <DialogDescription className="sr-only">Найдите модель SANY, тип техники или запчасть</DialogDescription>
-        <CommandInput placeholder="Модель, тип техники, артикул или деталь…" />
+        <DialogTitle className="sr-only">{t("Поиск по сайту")}</DialogTitle>
+        <DialogDescription className="sr-only">{t("Найдите модель SANY, тип техники или запчасть")}</DialogDescription>
+        <CommandInput placeholder={t("Модель, тип техники, артикул или деталь…")} />
         <CommandList className="max-h-[60vh]">
           <CommandEmpty>
-            Ничего не нашли. Напишите нам — подберём по серийному номеру.
+            {t("Ничего не нашли. Напишите нам — подберём по серийному номеру.")}
           </CommandEmpty>
-          <CommandGroup heading="Модели SANY">
+          <CommandGroup heading={t("Модели SANY")}>
             {MACHINES.map((m) => (
               <CommandItem
                 key={m.model}
-                value={`${m.model} ${m.note} ${CATEGORIES.find((c) => c.slug === m.category)?.name ?? ""}`}
+                value={`${m.model} ${t(m.note)} ${CATEGORIES.find((c) => c.slug === m.category)?.name ?? ""}`}
                 onSelect={() => go(() => navigate({ to: "/machines", hash: `model-${m.model}` }))}
               >
                 <MachineIcon kind={m.category} className="!size-6 text-primary" />
                 <span className="font-semibold">SANY {m.model}</span>
-                <span className="ml-auto truncate text-xs text-muted-foreground">{m.note}</span>
+                <span className="ml-auto truncate text-xs text-muted-foreground">{t(m.note)}</span>
               </CommandItem>
             ))}
           </CommandGroup>
-          <CommandGroup heading="Типы техники">
+          <CommandGroup heading={t("Типы техники")}>
             {CATEGORIES.map((c) => (
               <CommandItem
                 key={c.slug}
-                value={`тип ${c.name} ${c.summary}`}
+                value={`тип ${t(c.name)} ${t(c.summary)}`}
                 onSelect={() => go(() => navigate({ to: "/machines", hash: c.slug }))}
               >
                 <MachineIcon kind={c.slug} className="!size-6 text-primary" />
-                {c.name}
+                {t(c.name)}
               </CommandItem>
             ))}
           </CommandGroup>
-          <CommandGroup heading="Запчасти">
+          <CommandGroup heading={t("Запчасти")}>
             {PARTS.map((p) => (
               <CommandItem
                 key={p.sku}
-                value={`${p.sku} ${p.name} ${p.models.join(" ")}`}
+                value={`${p.sku} ${t(p.name)} ${p.models.join(" ")}`}
                 onSelect={() => go(() => navigate({ to: "/parts", search: { q: p.sku } }))}
               >
                 <Package className="text-primary" />
-                <span>{p.name}</span>
+                <span>{t(p.name)}</span>
                 <span className="ml-auto font-mono text-xs text-muted-foreground">{p.sku}</span>
               </CommandItem>
             ))}
           </CommandGroup>
-          <CommandGroup heading="Разделы">
+          <CommandGroup heading={t("Разделы")}>
             {NAV.map((n) => (
-              <CommandItem key={n.to} value={`раздел ${n.label}`} onSelect={() => go(() => navigate({ to: n.to }))}>
+              <CommandItem key={n.to} value={`раздел ${t(n.label)}`} onSelect={() => go(() => navigate({ to: n.to }))}>
                 <FileText className="text-primary" />
-                {n.label}
+                {t(n.label)}
               </CommandItem>
             ))}
           </CommandGroup>

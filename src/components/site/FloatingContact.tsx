@@ -2,13 +2,15 @@ import { MessageCircle, Phone, Send, X } from "lucide-react";
 import { useState } from "react";
 
 import { CONTACTS, whatsappLink } from "@/lib/site-data";
+import { useT } from "@/lib/i18n/context";
 
 /** Always-visible contact button with WhatsApp, Telegram and phone. */
 export function FloatingContact() {
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const items = [
     {
-      href: whatsappLink("Здравствуйте! Нужна консультация по технике / запчастям SANY."),
+      href: whatsappLink(t("Здравствуйте! Нужна консультация по технике / запчастям SANY.")),
       label: "WhatsApp",
       icon: MessageCircle,
       external: true,
@@ -30,14 +32,14 @@ export function FloatingContact() {
             className="animate-rise flex items-center gap-2.5 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-card transition-colors hover:border-primary hover:text-primary"
           >
             <it.icon className="size-4 text-primary" />
-            {it.label}
+            {t(it.label)}
           </a>
         ))}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label={open ? "Скрыть контакты" : "Связаться с нами"}
+        aria-label={open ? t("Скрыть контакты") : t("Связаться с нами")}
         className="relative grid size-14 place-items-center rounded-full bg-gradient-primary text-primary-foreground shadow-elegant transition-transform hover:scale-105 active:scale-95"
       >
         {!open && <span className="animate-ping-soft absolute inset-2 rounded-full bg-primary/60" aria-hidden />}

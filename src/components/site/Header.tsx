@@ -6,8 +6,10 @@ import { Button } from "@/components/ui/button";
 import { CONTACTS, NAV } from "@/lib/site-data";
 import { Logo } from "./Logo";
 import { SiteSearch } from "./SiteSearch";
+import { useT } from "@/lib/i18n/context";
 
 export function Header() {
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -26,7 +28,7 @@ export function Header() {
       <div className="container-site flex h-16 items-center justify-between gap-6">
         <Logo />
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Основное меню">
+        <nav className="hidden items-center gap-1 md:flex" aria-label={t("Основное меню")}>
           {NAV.map((item) => (
             <Link
               key={item.to}
@@ -34,7 +36,7 @@ export function Header() {
               className="relative rounded-sm px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:text-foreground hover:after:scale-x-100"
               activeProps={{ className: "text-primary hover:text-primary after:scale-x-100" }}
             >
-              {item.label}
+              {t(item.label)}
             </Link>
           ))}
         </nav>
@@ -45,13 +47,13 @@ export function Header() {
             {CONTACTS.phone}
           </a>
           <Button asChild variant="hero">
-            <Link to="/contacts">Оставить заявку</Link>
+            <Link to="/contacts">{t("Оставить заявку")}</Link>
           </Button>
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
           <SiteSearch compact />
-          <Button asChild variant="ghost" size="icon" aria-label="Позвонить">
+          <Button asChild variant="ghost" size="icon" aria-label={t("Позвонить")}>
             <a href={CONTACTS.phoneHref}>
               <Phone />
             </a>
@@ -59,7 +61,7 @@ export function Header() {
           <Button
             variant="ghost"
             size="icon"
-            aria-label={open ? "Закрыть меню" : "Открыть меню"}
+            aria-label={open ? t("Закрыть меню") : t("Открыть меню")}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
@@ -69,7 +71,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-border bg-background md:hidden" aria-label="Мобильное меню">
+        <nav className="border-t border-border bg-background md:hidden" aria-label={t("Мобильное меню")}>
           <div className="container-site flex flex-col py-3">
             {NAV.map((item) => (
               <Link
@@ -79,12 +81,12 @@ export function Header() {
                 className="border-b border-border py-3.5 font-display text-base font-semibold text-foreground last:border-0"
                 activeProps={{ className: "text-primary" }}
               >
-                {item.label}
+                {t(item.label)}
               </Link>
             ))}
             <Button asChild variant="hero" size="xl" className="mt-3">
               <Link to="/contacts" onClick={() => setOpen(false)}>
-                Оставить заявку
+                {t("Оставить заявку")}
               </Link>
             </Button>
           </div>

@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { FINDER_DEMO, FINDER_RESULT_SKU, PARTS, whatsappLink } from "@/lib/site-data";
+import { useT } from "@/lib/i18n/context";
 
 const LAST = FINDER_DEMO.length - 1;
 const RESULT = PARTS.find((p) => p.sku === FINDER_RESULT_SKU);
 
 /** Animated walk-through: brand → model → serial → system → part. */
 export function PartFinder() {
+  const { t } = useT();
   // One extra tick holds the result on screen before the loop restarts.
   const [tick, setTick] = useState(0);
   const [auto, setAuto] = useState(true);
@@ -52,9 +54,9 @@ export function PartFinder() {
                   >
                     {done ? <Check className="size-3.5" /> : i + 1}
                   </span>
-                  <span className="font-display text-sm font-semibold">{s.step}</span>
+                  <span className="font-display text-sm font-semibold">{t(s.step)}</span>
                   <span className="ml-auto truncate font-mono text-xs text-steel-muted">
-                    {i <= shown ? s.value : "—"}
+                    {i <= shown ? t(s.value) : "—"}
                   </span>
                   {cur && auto && (
                     <span
@@ -71,16 +73,16 @@ export function PartFinder() {
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <Button asChild variant="hero" size="xl">
             <a
-              href={whatsappLink("Здравствуйте! Помогите подобрать запчасть. Модель и серийный номер: ")}
+              href={whatsappLink(t("Здравствуйте! Помогите подобрать запчасть. Модель и серийный номер: "))}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <MessageCircle /> Подобрать мою деталь
+              <MessageCircle /> {t("Подобрать мою деталь")}
             </a>
           </Button>
           <Button asChild variant="steel" size="xl">
             <Link to="/parts">
-              Каталог запчастей <ArrowRight />
+              {t("Каталог запчастей")} <ArrowRight />
             </Link>
           </Button>
         </div>
@@ -91,7 +93,7 @@ export function PartFinder() {
           <span className="size-2.5 rounded-full bg-primary" />
           <span className="size-2.5 rounded-full bg-steel-border" />
           <span className="size-2.5 rounded-full bg-steel-border" />
-          <span className="ml-3 font-mono text-xs text-steel-muted">sanyuz · подбор запчасти</span>
+          <span className="ml-3 font-mono text-xs text-steel-muted">{t("sanyuz · подбор запчасти")}</span>
         </div>
         <div className="relative min-h-[21rem] p-5 font-mono text-sm">
           <div
@@ -101,20 +103,20 @@ export function PartFinder() {
           {FINDER_DEMO.slice(0, shown + 1).map((s) => (
             <p key={s.step} className="animate-rise flex gap-3 py-1">
               <span className="text-primary-glow">›</span>
-              <span className="w-32 shrink-0 text-steel-muted">{s.step}</span>
-              <span className="truncate text-steel-foreground">{s.value}</span>
+              <span className="w-32 shrink-0 text-steel-muted">{t(s.step)}</span>
+              <span className="truncate text-steel-foreground">{t(s.value)}</span>
             </p>
           ))}
           {shown < LAST && <span className="animate-blink ml-6 inline-block h-4 w-2 bg-primary-glow" aria-hidden />}
           {shown === LAST && RESULT && (
             <div className="animate-rise mt-5 rounded-md border border-primary-glow/40 bg-primary/10 p-4 font-sans">
-              <p className="eyebrow text-[0.65rem] text-primary-glow">Найдено · пример</p>
-              <p className="mt-1 font-display text-lg font-bold">{RESULT.name}</p>
+              <p className="eyebrow text-[0.65rem] text-primary-glow">{t("Найдено · пример")}</p>
+              <p className="mt-1 font-display text-lg font-bold">{t(RESULT.name)}</p>
               <p className="mt-1 font-mono text-xs text-steel-muted">
-                Артикул {RESULT.sku} · {RESULT.models.join(", ")}
+                {t("Артикул")} {RESULT.sku} · {RESULT.models.join(", ")}
               </p>
               <p className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-success">
-                <span className="size-2 rounded-full bg-success" aria-hidden /> В наличии на складе в Ташкенте
+                <span className="size-2 rounded-full bg-success" aria-hidden /> {t("В наличии на складе в Ташкенте")}
               </p>
             </div>
           )}

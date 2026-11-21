@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
+import { useT } from "@/lib/i18n/context";
 
 export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const { t } = useT();
   return (
-    <Link to="/" className="group flex items-center gap-2.5" aria-label="Sanyuz — на главную">
+    <Link to="/" className="group flex items-center gap-2.5" aria-label={t("Sanyuz — на главную")}>
       <span className="grid size-9 place-items-center rounded-sm bg-gradient-primary font-display text-lg font-bold text-primary-foreground shadow-elegant">
         S
       </span>

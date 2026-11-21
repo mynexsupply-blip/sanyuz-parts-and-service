@@ -6,10 +6,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { whatsappLink } from "@/lib/site-data";
+import { useT } from "@/lib/i18n/context";
 
 const TOPICS = ["Запчасти", "Сервис и ремонт", "Покупка техники", "Другое"] as const;
 
 export function RequestForm({ defaultTopic = "Запчасти" }: { defaultTopic?: (typeof TOPICS)[number] }) {
+  const { t } = useT();
   const [topic, setTopic] = useState<string>(defaultTopic);
   const [error, setError] = useState<string | null>(null);
 
@@ -22,17 +24,17 @@ export function RequestForm({ defaultTopic = "Запчасти" }: { defaultTopi
     const message = String(data.get("message") ?? "").trim();
 
     if (name.length < 2 || phone.replace(/\D/g, "").length < 7) {
-      setError("Укажите имя и номер телефона.");
+      setError(t("Укажите имя и номер телефона."));
       return;
     }
     setError(null);
 
     const text = [
-      `Заявка с сайта sanyuz.uz — ${topic}`,
-      `Имя: ${name}`,
-      `Телефон: ${phone}`,
-      machine && `Техника / серийный номер: ${machine}`,
-      message && `Сообщение: ${message}`,
+      t("Заявка с сайта sanyuz.uz — {topic}", { topic: t(topic) }),
+      t("Имя: {v}", { v: name }),
+      t("Телефон: {v}", { v: phone }),
+      machine && t("Техника / серийный номер: {v}", { v: machine }),
+      message && t("Сообщение: {v}", { v: message }),
     ]
       .filter(Boolean)
       .join("\n");
@@ -43,16 +45,16 @@ export function RequestForm({ defaultTopic = "Запчасти" }: { defaultTopi
   return (
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       <fieldset>
-        <legend className="mb-2 text-sm font-semibold">Тема обращения</legend>
+        <legend className="mb-2 text-sm font-semibold">{t("Тема обращения")}</legend>
         <div className="flex flex-wrap gap-2">
-          {TOPICS.map((t) => (
+          {TOPICS.map((tp) => (
             <button
-              key={t}
+              key={tp}
               type="button"
-              onClick={() => setTopic(t)}
-              aria-pressed={topic === t}
+              onClick={() => setTopic(tp)}
+              aria-pressed={topic === tp}
               className={`rounded-sm border px-3 py-2 text-sm font-semibold transition-colors ${
-                topic === t
+                topic === tp
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-input bg-card text-foreground hover:border-primary"
               }`}
@@ -65,11 +67,11 @@ export function RequestForm({ defaultTopic = "Запчасти" }: { defaultTopi
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <Label htmlFor="name">Имя</Label>
+          <Label htmlFor="name">{t("Имя")}</Label>
           <Input id="name" name="name" autoComplete="name" maxLength={80} className="h-11 bg-card" required />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="phone">Телефон</Label>
+          <Label htmlFor="phone">{t("Телефон")}</Label>
           <Input
             id="phone"
             name="phone"
@@ -83,17 +85,17 @@ export function RequestForm({ defaultTopic = "Запчасти" }: { defaultTopi
         </div>
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor="machine">Модель или серийный номер</Label>
-        <Input id="machine" name="machine" placeholder="Например, SY215C" maxLength={80} className="h-11 bg-card font-mono" />
+        <Label htmlFor="machine">{t("Модель или серийный номер")}</Label>
+        <Input id="machine" name="machine" placeholder={t("Например, SY215C")} maxLength={80} className="h-11 bg-card font-mono" />
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor="message">Что нужно?</Label>
+        <Label htmlFor="message">{t("Что нужно?")}</Label>
         <Textarea
           id="message"
           name="message"
           rows={4}
           maxLength={1000}
-          placeholder="Артикул, название детали или описание неисправности"
+          placeholder={t("Артикул, название детали или описание неисправности")}
           className="bg-card"
         />
       </div>
@@ -101,10 +103,10 @@ export function RequestForm({ defaultTopic = "Запчасти" }: { defaultTopi
       {error && <p className="text-sm font-semibold text-destructive">{error}</p>}
 
       <Button type="submit" variant="hero" size="xl" className="w-full sm:w-auto">
-        <Send /> Отправить в WhatsApp
+        <Send /> {t("Отправить в WhatsApp")}
       </Button>
       <p className="text-xs text-muted-foreground">
-        Заявка откроется в WhatsApp — менеджер ответит в рабочее время.
+        {t("Заявка откроется в WhatsApp — менеджер ответит в рабочее время.")}
       </p>
     </form>
   );

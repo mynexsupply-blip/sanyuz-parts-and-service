@@ -8,6 +8,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { SERVICE_INTERVALS, serviceForHours } from "@/lib/site-data";
+import { useT } from "@/lib/i18n/context";
 
 export const Route = createFileRoute("/service")({
   head: () => ({
@@ -64,36 +65,37 @@ const PROCESS = [
 ];
 
 function ServicePage() {
+  const { t } = useT();
   const [hours, setHours] = useState("1000");
   const result = serviceForHours(Number(hours));
 
   return (
     <>
       <PageHero
-        eyebrow="Сервис SANY"
-        title="Сервис и ремонт техники SANY"
-        lead="ТО, ремонт, диагностика и гарантийное обслуживание. Работаем с техникой любой наработки — от мини-экскаваторов до карьерных машин."
+        eyebrow={t("Сервис SANY")}
+        title={t("Сервис и ремонт техники SANY")}
+        lead={t("ТО, ремонт, диагностика и гарантийное обслуживание. Работаем с техникой любой наработки — от мини-экскаваторов до карьерных машин.")}
         image={serviceImg}
       >
         <Button asChild variant="hero" size="xl">
-          <Link to="/contacts">Записаться на сервис</Link>
+          <Link to="/contacts">{t("Записаться на сервис")}</Link>
         </Button>
       </PageHero>
 
       <section className="container-site py-16 md:py-24">
-        <SectionHeading eyebrow="Услуги" title="Что мы делаем" />
+        <SectionHeading eyebrow={t("Услуги")} title={t("Что мы делаем")} />
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {SERVICES.map((s) => (
             <article key={s.title} className="rounded-lg border border-border bg-card p-6 shadow-card md:p-8">
               <span className="grid size-11 place-items-center rounded-sm bg-primary text-primary-foreground">
                 <s.icon className="size-5" />
               </span>
-              <h3 className="mt-5 text-xl font-bold">{s.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{s.text}</p>
+              <h3 className="mt-5 text-xl font-bold">{t(s.title)}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{t(s.text)}</p>
               <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                 {s.items.map((i) => (
                   <li key={i} className="flex items-start gap-2 text-sm">
-                    <Check className="mt-0.5 size-4 shrink-0 text-primary" /> {i}
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary" /> {t(i)}
                   </li>
                 ))}
               </ul>
@@ -105,13 +107,13 @@ function ServicePage() {
       <section className="relative overflow-hidden bg-steel text-steel-foreground">
         <div className="blueprint absolute inset-0 opacity-30" aria-hidden />
         <div className="container-site relative py-16 md:py-20">
-          <SectionHeading tone="light" eyebrow="Как мы работаем" title="Четыре шага до исправной машины" />
+          <SectionHeading tone="light" eyebrow={t("Как мы работаем")} title={t("Четыре шага до исправной машины")} />
           <ol className="mt-10 grid gap-px overflow-hidden rounded-lg border border-steel-border bg-steel-border md:grid-cols-4">
             {PROCESS.map((p, i) => (
               <li key={p.title} className="bg-steel p-6">
                 <span className="font-display text-4xl font-bold text-primary-glow">0{i + 1}</span>
-                <h3 className="mt-4 text-lg font-bold">{p.title}</h3>
-                <p className="mt-2 text-sm text-steel-muted">{p.text}</p>
+                <h3 className="mt-4 text-lg font-bold">{t(p.title)}</h3>
+                <p className="mt-2 text-sm text-steel-muted">{t(p.text)}</p>
               </li>
             ))}
           </ol>
@@ -121,13 +123,13 @@ function ServicePage() {
       <section className="container-site grid gap-10 py-16 md:grid-cols-[1fr_1.2fr] md:py-24">
         <div>
           <SectionHeading
-            eyebrow="Калькулятор ТО"
-            title="Что менять при вашей наработке"
-            lead="Укажите моточасы — покажем, какие масла и фильтры нужны по типовому регламенту SANY."
+            eyebrow={t("Калькулятор ТО")}
+            title={t("Что менять при вашей наработке")}
+            lead={t("Укажите моточасы — покажем, какие масла и фильтры нужны по типовому регламенту SANY.")}
           />
           <div className="mt-8">
             <label htmlFor="hours" className="text-sm font-semibold">
-              Наработка, моточасы
+              {t("Наработка, моточасы")}
             </label>
             <input
               id="hours"
@@ -141,7 +143,7 @@ function ServicePage() {
               className="mt-2 h-12 w-full max-w-xs rounded-md border border-input bg-card px-3 font-mono text-lg outline-none focus:ring-2 focus:ring-ring"
             />
             <p className="mt-3 text-xs text-muted-foreground">
-              Интервалы типовые. Точный регламент для вашей машины уточнит инженер.
+              {t("Интервалы типовые. Точный регламент для вашей машины уточнит инженер.")}
             </p>
           </div>
         </div>
@@ -149,27 +151,27 @@ function ServicePage() {
           {result ? (
             <>
               <p className="eyebrow text-primary">
-                {result.label} · каждые {result.hours} ч
+                {t(result.label)} · {t("каждые {n} ч", { n: result.hours })}
               </p>
-              <h3 className="mt-2 text-2xl font-bold">Работы на {Math.floor(Number(hours) / 250) * 250} ч</h3>
+              <h3 className="mt-2 text-2xl font-bold">{t("Работы на {n} ч", { n: Math.floor(Number(hours) / 250) * 250 })}</h3>
               <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
                 {result.items.map((i) => (
                   <li key={i} className="flex items-center gap-2 text-sm">
-                    <Check className="size-4 shrink-0 text-primary" /> {i}
+                    <Check className="size-4 shrink-0 text-primary" /> {t(i)}
                   </li>
                 ))}
               </ul>
               <Button asChild className="mt-8">
-                <Link to="/contacts">Заказать {result.label}</Link>
+                <Link to="/contacts">{t("Заказать {label}", { label: t(result.label) })}</Link>
               </Button>
             </>
           ) : (
-            <p className="text-muted-foreground">Первое ТО проводится на 250 моточасах. Укажите наработку от 250 ч.</p>
+            <p className="text-muted-foreground">{t("Первое ТО проводится на 250 моточасах. Укажите наработку от 250 ч.")}</p>
           )}
           <div className="mt-8 flex flex-wrap gap-2 border-t border-border pt-6">
             {SERVICE_INTERVALS.map((i) => (
               <span key={i.label} className="rounded-sm bg-muted px-2.5 py-1 font-mono text-xs text-muted-foreground">
-                {i.label} · {i.hours} ч
+                {t(i.label)} · {t("{n} ч", { n: i.hours })}
               </span>
             ))}
           </div>

@@ -1,9 +1,11 @@
 import { Asterisk } from "lucide-react";
 
 import { SLOGANS } from "@/lib/site-data";
+import { useT } from "@/lib/i18n/context";
 
 /** Two rows of oversized slogans drifting in opposite directions. */
 export function KineticBand() {
+  const { t } = useT();
   const row = (outlineOdd: boolean, hidden: boolean) => (
     <ul className="flex shrink-0 items-center gap-6 pr-6 md:gap-10 md:pr-10" aria-hidden={hidden || undefined}>
       {SLOGANS.map((s, i) => (
@@ -20,7 +22,7 @@ export function KineticBand() {
   );
 
   return (
-    <section aria-label="Наши преимущества" className="space-y-3 overflow-hidden py-10 md:space-y-5 md:py-16">
+    <section aria-label={t("Наши преимущества")} className="space-y-3 overflow-hidden py-10 md:space-y-5 md:py-16">
       <div className="flex w-max animate-marquee">
         {row(true, false)}
         {row(true, true)}

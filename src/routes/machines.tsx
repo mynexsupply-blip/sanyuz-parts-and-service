@@ -14,12 +14,12 @@ import {
   MAX_COMPARE,
   POWER_CLASSES,
   filterMachines,
-  pluralModels,
   toggleCompare,
   whatsappLink,
   type MachineKind,
   type PowerClassId,
 } from "@/lib/site-data";
+import { useT } from "@/lib/i18n/context";
 
 export const Route = createFileRoute("/machines")({
   head: () => ({
@@ -47,6 +47,7 @@ const chipIdle = "border-input bg-card hover:border-primary hover:text-primary";
 const chipActive = "border-primary bg-primary text-primary-foreground";
 
 function MachinesPage() {
+  const { t, plural } = useT();
   const [kind, setKind] = useState<MachineKind | "all">("all");
   const [power, setPower] = useState<PowerClassId>("all");
   const [query, setQuery] = useState("");
@@ -76,16 +77,16 @@ function MachinesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Каталог техники"
-        title="Техника SANY для строительства, дорог и карьеров"
-        lead="Модели, которые мы продаём и обслуживаем в Узбекистане. Цены и сроки поставки — по запросу."
+        eyebrow={t("Каталог техники")}
+        title={t("Техника SANY для строительства, дорог и карьеров")}
+        lead={t("Модели, которые мы продаём и обслуживаем в Узбекистане. Цены и сроки поставки — по запросу.")}
         image={fleetImg}
       />
 
-      <div className="sticky top-16 z-40 border-b border-border bg-background/95 backdrop-blur" aria-label="Подбор техники">
-        <div className="container-site flex gap-2 overflow-x-auto py-3" role="group" aria-label="Тип техники">
+      <div className="sticky top-16 z-40 border-b border-border bg-background/95 backdrop-blur" aria-label={t("Подбор техники")}>
+        <div className="container-site flex gap-2 overflow-x-auto py-3" role="group" aria-label={t("Тип техники")}>
           <button type="button" onClick={() => pickKind("all")} className={`${chip} ${kind === "all" ? chipActive : chipIdle}`}>
-            Все типы
+            {t("Все типы")}
           </button>
           {CATEGORIES.map((c) => (
             <button
@@ -99,12 +100,12 @@ function MachinesPage() {
                 kind={c.slug}
                 className={`size-6 group-hover:animate-idle ${kind === c.slug ? "" : "text-primary"}`}
               />
-              {c.name}
+              {t(c.name)}
             </button>
           ))}
           <a href={`#${HAMMERS.slug}`} className={`${chip} ${chipIdle}`}>
             <MachineIcon kind="hammers" className="size-6 text-primary group-hover:animate-idle" />
-            Гидромолоты
+            {t("Гидромолоты")}
           </a>
         </div>
       </div>
@@ -114,22 +115,22 @@ function MachinesPage() {
           <div className="blueprint absolute inset-0 opacity-20" aria-hidden />
           <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center">
             <div className="lg:w-56">
-              <p className="eyebrow text-primary-glow">Подбор техники</p>
+              <p className="eyebrow text-primary-glow">{t("Подбор техники")}</p>
               <p className="mt-1 font-display text-lg font-bold">
-                Найдено: <span className="text-primary-glow">{found.length}</span>
+                {t("Найдено:")} <span className="text-primary-glow">{found.length}</span>
               </p>
             </div>
             <label className="relative flex-1">
-              <span className="sr-only">Модель, двигатель или задача</span>
+              <span className="sr-only">{t("Модель, двигатель или задача")}</span>
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-steel-muted" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Модель, двигатель или задача — SY215C, Cummins, карьер"
+                placeholder={t("Модель, двигатель или задача — SY215C, Cummins, карьер")}
                 className="h-11 w-full rounded-md border border-steel-border bg-steel pl-9 pr-3 text-sm text-steel-foreground outline-none placeholder:text-steel-muted focus:border-primary-glow"
               />
             </label>
-            <div className="flex gap-1.5 overflow-x-auto" role="group" aria-label="Мощность">
+            <div className="flex gap-1.5 overflow-x-auto" role="group" aria-label={t("Мощность")}>
               {POWER_CLASSES.map((p) => (
                 <button
                   key={p.id}
@@ -138,7 +139,7 @@ function MachinesPage() {
                   onClick={() => setPower(p.id)}
                   className={`shrink-0 rounded-sm border px-3 py-2 font-mono text-xs font-medium transition-colors ${power === p.id ? "border-primary bg-primary text-primary-foreground" : "border-steel-border text-steel-muted hover:border-primary-glow hover:text-steel-foreground"}`}
                 >
-                  {p.label}
+                  {t(p.label)}
                 </button>
               ))}
             </div>
@@ -148,7 +149,7 @@ function MachinesPage() {
                 onClick={reset}
                 className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary-glow"
               >
-                <X className="size-4" /> Сбросить
+                <X className="size-4" /> {t("Сбросить")}
               </button>
             )}
           </div>
@@ -158,16 +159,16 @@ function MachinesPage() {
       <div className="container-site space-y-16 py-12 md:py-16">
         {groups.length === 0 && (
           <div className="rounded-lg border-2 border-dashed border-input p-10 text-center">
-            <p className="font-display text-xl font-bold">Под такие условия моделей в каталоге нет</p>
-            <p className="mt-2 text-muted-foreground">Напишите задачу — подберём машину из полной линейки SANY.</p>
+            <p className="font-display text-xl font-bold">{t("Под такие условия моделей в каталоге нет")}</p>
+            <p className="mt-2 text-muted-foreground">{t("Напишите задачу — подберём машину из полной линейки SANY.")}</p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
               <Button asChild variant="hero" size="lg">
-                <a href={whatsappLink(`Здравствуйте! Подберите технику SANY: ${query || "под мою задачу"}.`)} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle /> Подобрать в WhatsApp
+                <a href={whatsappLink(t("Здравствуйте! Подберите технику SANY: {q}.", { q: query || t("под мою задачу") }))} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle /> {t("Подобрать в WhatsApp")}
                 </a>
               </Button>
               <Button variant="outline" size="lg" onClick={reset}>
-                Сбросить фильтры
+                {t("Сбросить фильтры")}
               </Button>
             </div>
           </div>
@@ -179,11 +180,11 @@ function MachinesPage() {
                 <MachineIcon kind={g.slug} className="size-12 md:size-14" />
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className="text-xl font-bold md:text-3xl">{g.name}</h2>
-                <p className="mt-1 text-sm text-muted-foreground">{g.summary}</p>
+                <h2 className="text-xl font-bold md:text-3xl">{t(g.name)}</h2>
+                <p className="mt-1 text-sm text-muted-foreground">{t(g.summary)}</p>
               </div>
               <span className="hidden shrink-0 rounded-sm bg-accent px-2.5 py-1 font-mono text-xs font-medium text-accent-foreground sm:block">
-                {pluralModels(g.count)}
+                {plural(g.count)}
               </span>
             </div>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -200,22 +201,22 @@ function MachinesPage() {
                   <div className="relative flex items-start justify-between gap-3">
                     <h3 className="text-xl font-bold">SANY {m.model}</h3>
                     <span className="rounded-sm bg-accent px-2 py-1 font-mono text-xs font-medium text-accent-foreground">
-                      {m.weight}
+                      {t(m.weight)}
                     </span>
                   </div>
-                  <p className="relative mt-1 text-sm text-muted-foreground">{m.note}</p>
+                  <p className="relative mt-1 text-sm text-muted-foreground">{t(m.note)}</p>
                   <dl className="relative mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-border pt-4 text-sm">
                     <div>
-                      <dt className="eyebrow text-[0.65rem] text-muted-foreground">Двигатель</dt>
+                      <dt className="eyebrow text-[0.65rem] text-muted-foreground">{t("Двигатель")}</dt>
                       <dd className="mt-0.5 font-medium">{m.engine}</dd>
                     </div>
                     <div>
-                      <dt className="eyebrow text-[0.65rem] text-muted-foreground">Мощность</dt>
-                      <dd className="mt-0.5 font-medium">{m.power}</dd>
+                      <dt className="eyebrow text-[0.65rem] text-muted-foreground">{t("Мощность")}</dt>
+                      <dd className="mt-0.5 font-medium">{t(m.power)}</dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="eyebrow text-[0.65rem] text-muted-foreground">Ковш / рабочий орган</dt>
-                      <dd className="mt-0.5 font-medium">{m.bucket}</dd>
+                      <dt className="eyebrow text-[0.65rem] text-muted-foreground">{t("Ковш / рабочий орган")}</dt>
+                      <dd className="mt-0.5 font-medium">{t(m.bucket)}</dd>
                     </div>
                   </dl>
                   <button
@@ -230,21 +231,21 @@ function MachinesPage() {
                     >
                       {compare.includes(m.model) ? <Check className="size-3.5" /> : <Plus className="size-3.5" />}
                     </span>
-                    {compare.includes(m.model) ? "В сравнении" : "Сравнить"}
+                    {compare.includes(m.model) ? t("В сравнении") : t("Сравнить")}
                   </button>
                   <div className="relative mt-auto flex gap-2 pt-5">
                     <Button asChild variant="default" className="flex-1">
                       <a
-                        href={whatsappLink(`Здравствуйте! Интересует цена на SANY ${m.model}.`)}
+                        href={whatsappLink(t("Здравствуйте! Интересует цена на SANY {model}.", { model: m.model }))}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Узнать цену
+                        {t("Узнать цену")}
                       </a>
                     </Button>
                     <Button asChild variant="outline">
                       <Link to="/parts" search={{ q: m.model }}>
-                        Запчасти <ArrowRight />
+                        {t("Запчасти")} <ArrowRight />
                       </Link>
                     </Button>
                   </div>
@@ -252,7 +253,7 @@ function MachinesPage() {
               ))}
               {!narrowed && (
               <a
-                href={whatsappLink(`Здравствуйте! Подберите, пожалуйста: ${g.name.toLowerCase()} SANY.`)}
+                href={whatsappLink(t("Здравствуйте! Подберите, пожалуйста: {kind} SANY.", { kind: t(g.name).toLowerCase() }))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="reveal group flex min-h-48 flex-col justify-between rounded-lg border-2 border-dashed border-input p-5 transition-colors hover:border-primary hover:bg-accent"
@@ -260,13 +261,13 @@ function MachinesPage() {
                 <MachineIcon kind={g.slug} className="size-14 text-muted-foreground transition-colors group-hover:animate-idle group-hover:text-primary" />
                 <span>
                   <span className="block font-display text-lg font-bold">
-                    {g.items.length ? "Другие модели" : "Модели по запросу"}
+                    {g.items.length ? t("Другие модели") : t("Модели по запросу")}
                   </span>
                   <span className="mt-1 block text-sm text-muted-foreground">
-                    Всего в линейке — {pluralModels(g.count)}. Подберём под вашу задачу.
+                    {t("Всего в линейке — {n}. Подберём под вашу задачу.", { n: plural(g.count) })}
                   </span>
                   <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                    <MessageCircle className="size-4" /> Подобрать модель
+                    <MessageCircle className="size-4" /> {t("Подобрать модель")}
                   </span>
                 </span>
               </a>
@@ -283,17 +284,17 @@ function MachinesPage() {
                 <MachineIcon kind="hammers" className="size-16" />
               </span>
               <div className="flex-1">
-                <p className="eyebrow text-primary-glow">Навесное оборудование</p>
-                <h2 className="mt-2 text-2xl font-bold md:text-3xl">{HAMMERS.name}</h2>
-                <p className="mt-2 max-w-xl text-steel-muted">{HAMMERS.summary}</p>
+                <p className="eyebrow text-primary-glow">{t("Навесное оборудование")}</p>
+                <h2 className="mt-2 text-2xl font-bold md:text-3xl">{t(HAMMERS.name)}</h2>
+                <p className="mt-2 max-w-xl text-steel-muted">{t(HAMMERS.summary)}</p>
               </div>
               <Button asChild variant="hero" size="xl">
                 <a
-                  href={whatsappLink("Здравствуйте! Интересуют гидромолоты / адаптеры SANY.")}
+                  href={whatsappLink(t("Здравствуйте! Интересуют гидромолоты / адаптеры SANY."))}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Узнать наличие
+                  {t("Узнать наличие")}
                 </a>
               </Button>
             </div>
@@ -313,7 +314,7 @@ function MachinesPage() {
                   <button
                     type="button"
                     onClick={() => setCompare((l) => toggleCompare(l, m))}
-                    aria-label={`Убрать ${m} из сравнения`}
+                    aria-label={t("Убрать {model} из сравнения", { model: m })}
                     className="inline-flex items-center gap-1 rounded-sm bg-steel-border px-2 py-1 font-mono text-xs"
                   >
                     {m} <X className="size-3" />
@@ -322,12 +323,12 @@ function MachinesPage() {
               ))}
               {Array.from({ length: MAX_COMPARE - compare.length }).map((_, i) => (
                 <li key={i} className="hidden rounded-sm border border-dashed border-steel-border px-3 py-1 font-mono text-xs text-steel-muted sm:block">
-                  + модель
+                  {t("+ модель")}
                 </li>
               ))}
             </ul>
             <Button variant="hero" size="sm" disabled={compare.length < 2} onClick={() => setCompareOpen(true)}>
-              Сравнить {compare.length}/{MAX_COMPARE}
+              {t("Сравнить")} {compare.length}/{MAX_COMPARE}
             </Button>
           </div>
         </div>
