@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { useRef, useState } from "react";
 
-import excavatorImg from "@/assets/excavator-explorer.png";
+import excavatorImg from "@/assets/excavator-explorer.webp";
 import { Button } from "@/components/ui/button";
 
 import { PART_HOTSPOTS, partsForHotspot, whatsappLink } from "@/lib/site-data";
