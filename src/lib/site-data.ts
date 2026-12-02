@@ -343,20 +343,20 @@ export type PartHotspot = {
   id: string;
   label: string;
   systems: PartSystem[];
-  /** Position on the 640×360 machine drawing. */
+  /** Position on the 640×360 image coordinate plane. */
   x: number;
   y: number;
   text: string;
 };
 
-// Clickable machine nodes on the home blueprint; each opens matching part systems.
+// Image-aligned machine nodes; each opens matching part systems.
 export const PART_HOTSPOTS: PartHotspot[] = [
-  { id: "engine", label: "Двигатель и фильтры", systems: ["Двигатель", "Фильтры"], x: 160, y: 212, text: "Форсунки, турбокомпрессоры, фильтры масла, топлива и воздуха для ТО по регламенту." },
-  { id: "electrics", label: "Кабина и электрика", systems: ["Электрика"], x: 284, y: 140, text: "Стартеры, датчики, контроллеры и проводка — диагностика ошибок по коду." },
-  { id: "hydraulics", label: "Гидравлика", systems: ["Гидравлика"], x: 360, y: 168, text: "Основные насосы, гидроцилиндры и распределители для стрелы, рукояти и ковша." },
-  { id: "seals", label: "Уплотнения", systems: ["Уплотнения"], x: 506, y: 150, text: "Ремкомплекты гидроцилиндров и поворотного соединения — без течей и простоев." },
-  { id: "tools", label: "Ковш и зубья", systems: ["Рабочее оборудование"], x: 560, y: 284, text: "Зубья, коронки и адаптеры ковша — износ по графику, а не в разгар смены." },
-  { id: "undercarriage", label: "Ходовая часть", systems: ["Ходовая"], x: 236, y: 290, text: "Опорные и поддерживающие катки, ленивцы, звёздочки и тормозные колодки." },
+  { id: "engine", label: "Двигатель и фильтры", systems: ["Двигатель", "Фильтры"], x: 100, y: 190, text: "Форсунки, турбокомпрессоры, фильтры масла, топлива и воздуха для ТО по регламенту." },
+  { id: "electrics", label: "Кабина и электрика", systems: ["Электрика"], x: 245, y: 170, text: "Стартеры, датчики, контроллеры и проводка — диагностика ошибок по коду." },
+  { id: "hydraulics", label: "Гидравлика", systems: ["Гидравлика"], x: 325, y: 100, text: "Основные насосы, гидроцилиндры и распределители для стрелы, рукояти и ковша." },
+  { id: "seals", label: "Уплотнения", systems: ["Уплотнения"], x: 550, y: 160, text: "Ремкомплекты гидроцилиндров и поворотного соединения — без течей и простоев." },
+  { id: "tools", label: "Ковш и зубья", systems: ["Рабочее оборудование"], x: 565, y: 275, text: "Зубья, коронки и адаптеры ковша — износ по графику, а не в разгар смены." },
+  { id: "undercarriage", label: "Ходовая часть", systems: ["Ходовая"], x: 220, y: 285, text: "Опорные и поддерживающие катки, ленивцы, звёздочки и тормозные колодки." },
 ];
 
 export function partsForHotspot(id: string): Part[] {

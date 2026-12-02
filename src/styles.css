@@ -392,6 +392,19 @@
   animation: scan 3.2s linear infinite;
 }
 
+@keyframes explorer-outline-in {
+  from { opacity: 0; stroke-dashoffset: 24; }
+  to { opacity: 1; stroke-dashoffset: 0; }
+}
+
+.explorer-outline {
+  animation: explorer-outline-in 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explorer-outline { animation: none; }
+}
+
 @keyframes grow-x {
   from {
     transform: scaleX(0);

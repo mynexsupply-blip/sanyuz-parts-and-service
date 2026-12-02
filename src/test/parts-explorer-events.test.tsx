@@ -17,6 +17,27 @@ afterEach(() => {
 });
 
 describe("excavator node selection analytics", () => {
+  it("reveals matching parts on hover and tracks the selection only once across hover and click", () => {
+    const track = vi.fn(() => null);
+    window.__lovableEvents = { track };
+    render(<PartsExplorer />);
+    const node = screen.getByRole("button", { name: "Гидравлика" });
+    fireEvent.mouseEnter(node);
+    expect(node).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading", { name: "Гидравлика" })).toBeInTheDocument();
+    expect(track).toHaveBeenCalledExactlyOnceWith("project.excavator_node_selected", { node_id: "hydraulics" });
+    fireEvent.click(node);
+    expect(track).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens the undercarriage node on keyboard focus", () => {
+    render(<PartsExplorer />);
+    const node = screen.getByRole("button", { name: "Ходовая часть" });
+    fireEvent.focus(node);
+    expect(node).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading", { name: "Ходовая часть" })).toBeInTheDocument();
+  });
+
   it("tracks the selected node without tracking the initial render or reselecting it", () => {
     const track = vi.fn(() => null);
     window.__lovableEvents = { track };
