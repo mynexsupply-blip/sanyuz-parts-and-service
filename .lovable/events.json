@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.excavator_node_selected": {
+      "event_schema_version": 1,
+      "description": "A visitor selects a different node on the interactive excavator parts diagram.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "node_id": {
+            "enum": [
+              "engine",
+              "electrics",
+              "hydraulics",
+              "seals",
+              "tools",
+              "undercarriage"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "node_id"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

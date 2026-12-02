@@ -33,3 +33,4 @@ use the editor.
 
 - Site content (contacts, machine models, sample parts, service intervals) lives in `src/lib/site-data.ts`; pages read from it so copy changes happen in one place.
 - Request forms open a prefilled WhatsApp chat instead of storing leads, because the site has no backend yet; switch to a stored form if Lovable Cloud is enabled.
+- Emit custom analytics directly in existing successful interaction handlers through the optional injected `window.__lovableEvents?.track?.` global; this uses the built-in pipeline without a second SDK or store.

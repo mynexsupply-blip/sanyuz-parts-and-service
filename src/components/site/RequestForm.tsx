@@ -59,7 +59,7 @@ export function RequestForm({ defaultTopic = "Запчасти" }: { defaultTopi
                   : "border-input bg-card text-foreground hover:border-primary"
               }`}
             >
-              {t}
+              {t(tp)}
             </button>
           ))}
         </div>

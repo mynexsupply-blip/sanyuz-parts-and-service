@@ -99,7 +99,11 @@ export function PartsExplorer() {
               <button
                 key={h.id}
                 type="button"
-                onClick={() => setActiveId(h.id)}
+                onClick={() => {
+                  if (on) return;
+                  setActiveId(h.id);
+                  window.__lovableEvents?.track?.("project.excavator_node_selected", { node_id: h.id });
+                }}
                 aria-pressed={on}
                 aria-label={t(h.label)}
                 className="absolute -translate-x-1/2 -translate-y-1/2"
