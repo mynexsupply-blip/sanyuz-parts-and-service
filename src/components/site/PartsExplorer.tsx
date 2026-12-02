@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { useRef, useState } from "react";
 
-import excavatorAsset from "@/assets/excavator-explorer.png.asset.json";
+import excavatorImg from "@/assets/excavator-explorer.png";
 import { Button } from "@/components/ui/button";
 
 import { PART_HOTSPOTS, partsForHotspot, whatsappLink } from "@/lib/site-data";
@@ -39,7 +39,7 @@ export function PartsExplorer() {
           <span className="shrink-0">{String(index + 1).padStart(2, "0")} / {String(PART_HOTSPOTS.length).padStart(2, "0")}</span>
         </div>
         <div className="relative isolate aspect-[16/9] w-full">
-          <img src={excavatorAsset.url} alt={t("Гусеничный экскаватор SANY")} width={1672} height={940} className="absolute inset-0 size-full object-contain" />
+          <img src={excavatorImg} alt={t("Гусеничный экскаватор SANY")} width={1672} height={940} className="absolute inset-0 size-full object-contain" />
           {spot && (
             <svg viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 size-full text-primary-glow" aria-hidden="true">
               <ellipse key={spot.id} cx={spot.x} cy={spot.y} rx={spot.id === "undercarriage" ? 110 : 38} ry={spot.id === "undercarriage" ? 34 : 44} fill="none" stroke="currentColor" strokeWidth={1.5} strokeDasharray="5 5" className="explorer-outline" />
@@ -74,7 +74,7 @@ export function PartsExplorer() {
         {spot && (
           <div className="flex items-center gap-4 border-t border-steel-border px-5 py-4 md:px-7">
             <div className="relative size-20 shrink-0 overflow-hidden rounded-sm border border-primary/50 md:size-24" aria-hidden="true">
-              <img src={excavatorAsset.url} alt="" className="absolute max-w-none transition-[left,top] duration-500 motion-reduce:transition-none" style={{ width: "400%", left: `${50 - (spot.x / W) * 400}%`, top: `${50 - (spot.y / H) * 225}%` }} />
+              <img src={excavatorImg} alt="" className="absolute max-w-none transition-[left,top] duration-500 motion-reduce:transition-none" style={{ width: "400%", left: `${50 - (spot.x / W) * 400}%`, top: `${50 - (spot.y / H) * 225}%` }} />
               <span className="absolute inset-0 blueprint opacity-20" />
             </div>
             <div className="min-w-0">
