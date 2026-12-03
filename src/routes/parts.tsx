@@ -6,7 +6,8 @@ import partsImg from "@/assets/spare-parts.jpg";
 import { CtaBand } from "@/components/site/CtaBand";
 import { PageHero } from "@/components/site/PageHero";
 import { Button } from "@/components/ui/button";
-import { PART_SYSTEMS, searchParts, whatsappLink } from "@/lib/site-data";
+import { usePartsCatalog } from "@/hooks/use-parts-catalog";
+import { PART_SYSTEMS, PARTS_PAGE_LIMIT, searchParts, whatsappLink } from "@/lib/site-data";
 import { useT } from "@/lib/i18n/context";
 
 type PartsSearch = { q?: string | undefined; system?: string | undefined };
@@ -46,7 +47,9 @@ function PartsPage() {
   const { t } = useT();
   const { q = "", system = "Все" } = Route.useSearch();
   const navigate = useNavigate({ from: "/parts" });
-  const results = useMemo(() => searchParts(q, system), [q, system]);
+  const catalog = usePartsCatalog();
+  const results = useMemo(() => searchParts(q, system, catalog.parts), [q, system, catalog.parts]);
+  const shown = results.slice(0, PARTS_PAGE_LIMIT);
 
   const update = (next: PartsSearch) =>
     navigate({ search: (prev) => ({ ...prev, ...next }), replace: true, resetScroll: false });
@@ -97,18 +100,24 @@ function PartsPage() {
         </div>
 
         <p className="mt-8 font-mono text-xs text-muted-foreground" aria-live="polite">
-          {t("Найдено позиций: {n}", { n: results.length })}
+          {results.length > PARTS_PAGE_LIMIT
+            ? t("Показано {shown} из {n} — уточните запрос", { shown: PARTS_PAGE_LIMIT, n: results.length })
+            : t("Найдено позиций: {n}", { n: results.length })}
         </p>
+        {!catalog.isReal && (
+          <p className="mt-1 font-mono text-xs text-muted-foreground">{t("Позиции показаны для примера")}</p>
+        )}
 
         {results.length > 0 ? (
           <ul className="mt-3 divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
-            {results.map((p) => (
+            {shown.map((p) => (
               <li key={p.sku} className="flex flex-col gap-4 p-4 md:flex-row md:items-center md:gap-6 md:p-5">
                 <div className="min-w-0 flex-1">
                   <p className="font-mono text-xs text-primary">{p.sku}</p>
                   <h3 className="mt-1 font-display text-base font-semibold">{t(p.name)}</h3>
+                  {p.nameEn && <p className="text-xs text-muted-foreground">{p.nameEn}</p>}
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {t(p.system)} · {p.models.map((m) => `SANY ${m}`).join(", ")}
+                    {t(p.system)} · {p.applicability ?? p.models?.map((m) => `SANY ${m}`).join(", ")}
                   </p>
                 </div>
                 <div className="flex items-center justify-between gap-4 md:justify-end">
@@ -123,7 +132,7 @@ function PartsPage() {
                   )}
                   <Button asChild size="sm">
                     <a
-                      href={whatsappLink(t("Здравствуйте! Нужна запчасть {sku} — {name}. Подскажите цену и срок.", { sku: p.sku, name: t(p.name) }))}
+                      href={whatsappLink(t("Здравствуйте! Интересует запчасть {name}, артикул {sku}. Подскажите цену и срок поставки.", { sku: p.sku, name: t(p.name) }))}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

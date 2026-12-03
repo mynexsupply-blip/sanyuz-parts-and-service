@@ -113,7 +113,7 @@ export function PartFinder() {
               <p className="eyebrow text-[0.65rem] text-primary-glow">{t("Найдено · пример")}</p>
               <p className="mt-1 font-display text-lg font-bold">{t(RESULT.name)}</p>
               <p className="mt-1 font-mono text-xs text-steel-muted">
-                {t("Артикул")} {RESULT.sku} · {RESULT.models.join(", ")}
+                {t("Артикул")} {RESULT.sku} · {RESULT.models?.join(", ") ?? RESULT.applicability}
               </p>
               <p className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-success">
                 <span className="size-2 rounded-full bg-success" aria-hidden /> {t("В наличии на складе в Ташкенте")}

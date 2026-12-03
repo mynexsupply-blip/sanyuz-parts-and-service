@@ -129,8 +129,10 @@ export const MACHINES: Machine[] = [
 export type Part = {
   sku: string;
   name: string;
+  nameEn?: string;
   system: string;
-  models: string[];
+  applicability?: string;
+  models?: string[];
   inStock: boolean;
 };
 
@@ -143,6 +145,7 @@ export const PART_SYSTEMS = [
   "Электрика",
   "Уплотнения",
   "Рабочее оборудование",
+  "Прочее",
 ] as const;
 
 // Example positions for the search demo; replace with the real catalog when available.
@@ -187,18 +190,37 @@ export function serviceForHours(hours: number): ServiceInterval | null {
   return match ?? null;
 }
 
-export function searchParts(query: string, system: string): Part[] {
+/** Case-insensitive search over sku, name, English name, applicability and models, plus a system filter. */
+export function searchParts(query: string, system: string, list: readonly Part[] = PARTS): Part[] {
   const q = query.trim().toLowerCase();
-  return PARTS.filter((p) => {
+  return list.filter((p) => {
     if (system !== "Все" && p.system !== system) return false;
     if (!q) return true;
     return (
       p.sku.toLowerCase().includes(q) ||
       p.name.toLowerCase().includes(q) ||
-      p.models.some((m) => m.toLowerCase().includes(q))
+      (p.nameEn?.toLowerCase().includes(q) ?? false) ||
+      (p.applicability?.toLowerCase().includes(q) ?? false) ||
+      (p.models?.some((m) => m.toLowerCase().includes(q)) ?? false)
     );
   });
 }
+
+/** Global search: up to `limit` parts matching by sku or name (Russian or English). */
+export function quickSearchParts(query: string, list: readonly Part[], limit = 8): Part[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const out: Part[] = [];
+  for (const p of list) {
+    if (p.sku.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || (p.nameEn?.toLowerCase().includes(q) ?? false)) {
+      out.push(p);
+      if (out.length >= limit) break;
+    }
+  }
+  return out;
+}
+
+export const PARTS_PAGE_LIMIT = 50;
 
 export function whatsappLink(text: string) {
   return `${CONTACTS.whatsapp}?text=${encodeURIComponent(text)}`;

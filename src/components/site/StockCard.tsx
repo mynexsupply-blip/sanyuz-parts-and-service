@@ -41,7 +41,7 @@ export function StockCard() {
         <div key={part.sku} className="animate-rise">
           <p className="mt-1.5 text-sm font-semibold leading-snug">{t(part.name)}</p>
           <p className="mt-0.5 font-mono text-xs text-steel-muted">
-            {part.sku} · {part.models.slice(0, 2).join(", ")}
+            {part.sku} · {part.models?.slice(0, 2).join(", ") ?? part.applicability}
           </p>
         </div>
       </div>

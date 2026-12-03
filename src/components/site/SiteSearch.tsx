@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { FileText, Package, Search } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import {
   CommandDialog,
@@ -11,7 +11,8 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { CATEGORIES, MACHINES, NAV, PARTS } from "@/lib/site-data";
+import { usePartsCatalog } from "@/hooks/use-parts-catalog";
+import { CATEGORIES, MACHINES, NAV, quickSearchParts } from "@/lib/site-data";
 import { MachineIcon } from "./MachineIcon";
 import { useT } from "@/lib/i18n/context";
 
@@ -20,6 +21,9 @@ export function SiteSearch({ compact = false }: { compact?: boolean }) {
   const { t } = useT();
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const [query, setQuery] = useState("");
+  const { parts } = usePartsCatalog();
+  const partHits = useMemo(() => quickSearchParts(query, parts, 8), [query, parts]);
 
   useEffect(() => {
     // Only the desktop instance owns the shortcut, so one dialog opens.
@@ -65,7 +69,7 @@ export function SiteSearch({ compact = false }: { compact?: boolean }) {
       <CommandDialog open={open} onOpenChange={setOpen}>
         <DialogTitle className="sr-only">{t("Поиск по сайту")}</DialogTitle>
         <DialogDescription className="sr-only">{t("Найдите модель SANY, тип техники или запчасть")}</DialogDescription>
-        <CommandInput placeholder={t("Модель, тип техники, артикул или деталь…")} />
+        <CommandInput value={query} onValueChange={setQuery} placeholder={t("Модель, тип техники, артикул или деталь…")} />
         <CommandList className="max-h-[60vh]">
           <CommandEmpty>
             {t("Ничего не нашли. Напишите нам — подберём по серийному номеру.")}
@@ -95,11 +99,13 @@ export function SiteSearch({ compact = false }: { compact?: boolean }) {
               </CommandItem>
             ))}
           </CommandGroup>
-          <CommandGroup heading={t("Запчасти")}>
-            {PARTS.map((p) => (
+          {partHits.length > 0 && (
+          <CommandGroup heading={t("Запчасти")} forceMount>
+            {partHits.map((p) => (
               <CommandItem
                 key={p.sku}
-                value={`${p.sku} ${t(p.name)} ${p.models.join(" ")}`}
+                forceMount
+                value={`part ${p.sku}`}
                 onSelect={() => go(() => navigate({ to: "/parts", search: { q: p.sku } }))}
               >
                 <Package className="text-primary" />
@@ -108,6 +114,7 @@ export function SiteSearch({ compact = false }: { compact?: boolean }) {
               </CommandItem>
             ))}
           </CommandGroup>
+          )}
           <CommandGroup heading={t("Разделы")}>
             {NAV.map((n) => (
               <CommandItem key={n.to} value={`раздел ${t(n.label)}`} onSelect={() => go(() => navigate({ to: n.to }))}>

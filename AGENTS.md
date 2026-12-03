@@ -35,3 +35,4 @@ use the editor.
 - Request forms open a prefilled WhatsApp chat instead of storing leads, because the site has no backend yet; switch to a stored form if Lovable Cloud is enabled.
 - Emit custom analytics directly in existing successful interaction handlers through the optional injected `window.__lovableEvents?.track?.` global; this uses the built-in pipeline without a second SDK or store.
 - The excavator explorer uses one deduplicated selection handler for pointer hover, keyboard focus and click, so accessible interactions show the same parts without duplicate analytics.
+- The parts catalog loads client-side from hosted `/data/parts.json` via `usePartsCatalog()` (module-cached), starting from demo `PARTS` on server and client to avoid hydration mismatches; the JSON is never committed.

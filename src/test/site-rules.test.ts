@@ -5,7 +5,10 @@ import {
   INDUSTRIES,
   filterMachines,
   isOfficeOpen,
+  PARTS,
+  PART_SYSTEMS,
   pluralModels,
+  quickSearchParts,
   searchParts,
   serviceForHours,
   toggleCompare,
@@ -32,6 +35,22 @@ describe("parts search", () => {
   });
   it("filters by system", () => {
     expect(searchParts("", "Фильтры").every((p) => p.system === "Фильтры")).toBe(true);
+  });
+  it("ignores case", () => {
+    expect(searchParts("skt90-brk-01", "Все").map((p) => p.sku)).toEqual(["SKT90-BRK-01"]);
+  });
+  it("searches English name and applicability of the real catalog", () => {
+    const list = [
+      { sku: "10021812", name: "Масляный бак", nameEn: "Power Steering Oil Tank", system: "Гидравлика", applicability: "Универсальная (вся техника SANY)", inStock: true },
+    ];
+    expect(searchParts("steering", "Все", list)).toHaveLength(1);
+    expect(searchParts("универсальная", "Все", list)).toHaveLength(1);
+    expect(searchParts("steering", "Фильтры", list)).toHaveLength(0);
+  });
+  it("has Прочее as the last system", () => expect(PART_SYSTEMS.at(-1)).toBe("Прочее"));
+  it("global search returns at most 8 parts", () => {
+    expect(quickSearchParts("6", PARTS).length).toBeLessThanOrEqual(8);
+    expect(quickSearchParts("", PARTS)).toEqual([]);
   });
 });
 
