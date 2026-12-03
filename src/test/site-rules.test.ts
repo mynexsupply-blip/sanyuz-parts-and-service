@@ -125,3 +125,26 @@ describe("machine blueprint hotspots", () => {
     expect(systems).toEqual(new Set(["Двигатель", "Фильтры"]));
   });
 });
+
+describe("parts search URL", () => {
+  const parse = async () => {
+    const { Route } = await import("@/routes/parts");
+    return Route.options.validateSearch as unknown as (s: Record<string, unknown>) => {
+      q?: string | undefined;
+      system?: string | undefined;
+    };
+  };
+
+  it("opens a search for a bare numeric article from a shared link", async () => {
+    expect((await parse())({ q: 60101257 }).q).toBe("60101257");
+  });
+  it("keeps a text query as is", async () => {
+    expect((await parse())({ q: "фильтр" }).q).toBe("фильтр");
+  });
+  it("trims a query longer than 60 characters", async () => {
+    expect((await parse())({ q: "x".repeat(80) }).q).toHaveLength(60);
+  });
+  it("drops an empty query", async () => {
+    expect((await parse())({ q: "" }).q).toBeUndefined();
+  });
+});

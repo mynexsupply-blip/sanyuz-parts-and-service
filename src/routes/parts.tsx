@@ -16,8 +16,10 @@ export const Route = createFileRoute("/parts")({
   validateSearch: (s: Record<string, unknown>): PartsSearch => {
     const q = s["q"];
     const system = s["system"];
+    // A link sent to a client often carries a bare numeric article: /parts?q=60101257.
+    const query = typeof q === "number" ? String(q) : typeof q === "string" ? q : "";
     return {
-      q: typeof q === "string" && q ? q.slice(0, 60) : undefined,
+      q: query ? query.slice(0, 60) : undefined,
       system:
         typeof system === "string" && (PART_SYSTEMS as readonly string[]).includes(system)
           ? system
@@ -162,7 +164,7 @@ function PartsPage() {
         )}
 
         <p className="mt-6 text-xs text-muted-foreground">
-          {t("Цена и сроки уточняются у менеджера. Наличие обновляется ежедневно.")}
+          {t("Цену, сроки и наличие уточняйте у менеджера.")}
         </p>
       </section>
 
