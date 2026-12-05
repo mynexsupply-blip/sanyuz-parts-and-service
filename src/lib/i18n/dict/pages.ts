@@ -31,7 +31,7 @@ export const DICT_PAGES: Dict = {
     en: "Tell us your application and we will select a machine from the full SANY range.",
   },
   "под мою задачу": { uz: "менинг вазифам учун", en: "for my application" },
-  "Здравствуйте! Подберите технику SANY一成不变: {q}.": {
+  "Здравствуйте! Подберите технику SANY: {q}.": {
     uz: "Ассалому алайкум! SANY техникасини танлаб беринг: {q}.",
     en: "Hello! Please help me choose SANY machinery: {q}.",
   },

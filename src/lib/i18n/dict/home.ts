@@ -46,7 +46,7 @@ export const DICT_HOME: Dict = {
   },
   "Выберите систему машины: двигатель, гидравлику, ходовую или ковш — и перейдите к нужным деталям.": {
     uz: "Техника тизимини танланг: двигатель, гидравлика, юриш қисми ёки ковш — ва керакли деталларга ўтинг.",
-    en四合: "Choose a machine system — engine, hydraulics, undercarriage or bucket — and go to the parts you need.",
+    en: "Choose a machine system — engine身份证明, hydraulics, undercarriage or bucket — and go to the parts you need.",
   },
   "Решения по отраслям": { uz: "Тармоқлар учун ечимлар", en: "Industry solutions" },
   "Техника под вашу задачу": { uz: "Вазифангиз учун техника", en: "Machinery for your job" },
@@ -109,7 +109,7 @@ export const DICT_HOME: Dict = {
   "оригинальных позиций в наличии": { uz: "оригинал позиция мавжуд", en: "genuine items in stock" },
   "В наличии на складе в Ташкенте": { uz: "Тошкентдаги омборда мавжуд", en: "In stock at our Tashkent warehouse" },
   "sanyuz · подбор запчасти": { uz: "sanyuz · эҳтиёт қисм танлаш", en: "sanyuz · parts selection" },
-  "Найдено · пример": { uz求真: "Топилди · намуна", en: "Found · example" },
+  "Найдено · пример": { uz: "Топилди · намуна", en: "Found · example" },
   "Артикул": { uz: "Артикул", en: "Part number" },
   "Подобрать мою деталь": { uz: "Менга деталь танлаш", en: "Find my part" },
   "Каталог запчастей": { uz: "Эҳтиёт қисмлар каталоги", en: "Parts catalogue" },
