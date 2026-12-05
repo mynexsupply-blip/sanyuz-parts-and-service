@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 
-import { MessageCircle, Send } from "lucide-react";
+import { Bot, MessageCircle, Send } from "lucide-react";
 
-import { CATEGORIES, CONTACTS, NAV, whatsappLink } from "@/lib/site-data";
+import { CATEGORIES, CONTACTS, NAV } from "@/lib/site-data";
 import { MachineIcon } from "./MachineIcon";
 import { Logo } from "./Logo";
 import { useT } from "@/lib/i18n/context";
@@ -18,25 +18,22 @@ export function Footer() {
           <p className="max-w-sm text-sm text-steel-muted">
             {t("Поставщик техники и оригинальных запчастей SANY в Узбекистане. Склад и сервис в Ташкенте.")}
           </p>
-          <div className="flex gap-2">
-            <a
-              href={whatsappLink(t("Здравствуйте!"))}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              className="grid size-10 place-items-center rounded-sm border border-steel-border transition-colors hover:border-primary-glow hover:bg-primary"
-            >
-              <MessageCircle className="size-4" />
-            </a>
-            <a
-              href={CONTACTS.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Telegram"
-              className="grid size-10 place-items-center rounded-sm border border-steel-border transition-colors hover:border-primary-glow hover:bg-primary"
-            >
-              <Send className="size-4" />
-            </a>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { href: CONTACTS.whatsapp, label: "WhatsApp", icon: MessageCircle },
+              { href: CONTACTS.telegramBot, label: "Telegram-бот", icon: Bot },
+              { href: CONTACTS.telegram, label: "Telegram менеджера", icon: Send },
+            ].map((it) => (
+              <a
+                key={it.href}
+                href={it.href}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-2 rounded-sm border border-steel-border px-3 py-2 text-xs font-semibold transition-colors hover:border-primary-glow hover:bg-primary"
+              >
+                <it.icon className="size-4" /> {t(it.label)}
+              </a>
+            ))}
           </div>
         </div>
         <div>
@@ -64,7 +61,7 @@ export function Footer() {
                 {CONTACTS.email}
               </a>
             </li>
-            <li className="text-steel-muted">{t(CONTACTS.city)}</li>
+            <li className="text-steel-muted">{t(CONTACTS.address)}</li>
             <li className="text-steel-muted">{t(CONTACTS.hours)}</li>
           </ul>
         </div>

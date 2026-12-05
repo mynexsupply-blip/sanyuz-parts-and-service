@@ -1,4 +1,4 @@
-import { MessageCircle, Phone, Send, X } from "lucide-react";
+import { Bot, MessageCircle, Phone, Send, X } from "lucide-react";
 import { useState } from "react";
 
 import { CONTACTS, whatsappLink } from "@/lib/site-data";
@@ -15,7 +15,8 @@ export function FloatingContact() {
       icon: MessageCircle,
       external: true,
     },
-    { href: CONTACTS.telegram, label: "Telegram", icon: Send, external: true },
+    { href: CONTACTS.telegramBot, label: "Telegram-бот", icon: Bot, external: true },
+    { href: CONTACTS.telegram, label: "Telegram менеджера", icon: Send, external: true },
     { href: CONTACTS.phoneHref, label: CONTACTS.phone, icon: Phone, external: false },
   ];
 
@@ -27,7 +28,7 @@ export function FloatingContact() {
             key={it.label}
             href={it.href}
             target={it.external ? "_blank" : undefined}
-            rel={it.external ? "noopener noreferrer" : undefined}
+            rel={it.external ? "noopener" : undefined}
             style={{ animationDelay: `${i * 60}ms` }}
             className="animate-rise flex items-center gap-2.5 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-card-foreground shadow-card transition-colors hover:border-primary hover:text-primary"
           >

@@ -164,7 +164,7 @@ function PartsPage() {
         )}
 
         <p className="mt-6 text-xs text-muted-foreground">
-          {t("Цену, сроки и наличие уточняйте у менеджера.")}
+          {t("Наличие уточняйте у менеджера")}
         </p>
       </section>
 

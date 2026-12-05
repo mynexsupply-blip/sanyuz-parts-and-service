@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Bot, Clock, ExternalLink, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 
 import { PageHero } from "@/components/site/PageHero";
 import { RequestForm } from "@/components/site/RequestForm";
@@ -28,8 +28,9 @@ export const Route = createFileRoute("/contacts")({
 
 const CHANNELS = [
   { icon: Phone, label: "Телефон", value: CONTACTS.phone, href: CONTACTS.phoneHref },
-  { icon: MessageCircle, label: "WhatsApp", value: "Написать в WhatsApp", href: CONTACTS.whatsapp },
-  { icon: Send, label: "Telegram", value: "Написать в Telegram", href: CONTACTS.telegram },
+  { icon: MessageCircle, label: "WhatsApp", value: "WhatsApp", href: CONTACTS.whatsapp },
+  { icon: Bot, label: "Telegram", value: "Telegram-бот", href: CONTACTS.telegramBot },
+  { icon: Send, label: "Telegram", value: "Telegram менеджера", href: CONTACTS.telegram },
   { icon: Mail, label: "Почта", value: CONTACTS.email, href: `mailto:${CONTACTS.email}` },
 ];
 
@@ -54,10 +55,10 @@ function ContactsPage() {
         <aside className="space-y-4">
           {CHANNELS.map((c) => (
             <a
-              key={c.label}
+              key={c.href}
               href={c.href}
               target={c.href.startsWith("http") ? "_blank" : undefined}
-              rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              rel={c.href.startsWith("http") ? "noopener" : undefined}
               className="group flex items-center gap-4 rounded-lg border border-border bg-card p-5 transition-colors hover:border-primary"
             >
               <span className="grid size-11 shrink-0 place-items-center rounded-sm bg-accent text-accent-foreground group-hover:bg-primary group-hover:text-primary-foreground">
@@ -88,12 +89,25 @@ function ContactsPage() {
         </p>
         <div className="mt-6 overflow-hidden rounded-lg border border-border shadow-card">
           <iframe
-            title={t("Sanyuz на карте Ташкента")}
-            src="https://maps.google.com/maps?q=%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82&z=11&output=embed"
-            className="block h-80 w-full md:h-[28rem]"
+            title="Sanyuz на карте"
+            src="https://yandex.ru/map-widget/v1/?oid=193502273419&ol=biz&z=16"
+            width="100%"
+            className="block h-[300px] w-full md:h-[400px]"
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
           />
+        </div>
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-start gap-2 text-sm">
+            <MapPin className="mt-0.5 size-4 shrink-0 text-primary" /> {t(CONTACTS.address)}
+          </p>
+          <a
+            href={CONTACTS.yandexMap}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+          >
+            {t("Открыть в Яндекс Картах")} <ExternalLink className="size-4" />
+          </a>
         </div>
       </section>
     </>
