@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { CONTACTS, NAV } from "@/lib/site-data";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 import { SiteSearch } from "./SiteSearch";
 import { useT } from "@/lib/i18n/context";
@@ -41,7 +42,8 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
+          <LanguageSwitcher />
           <SiteSearch />
           <a href={CONTACTS.phoneHref} className="hidden font-mono text-sm font-medium text-foreground lg:inline">
             {CONTACTS.phone}
@@ -73,6 +75,10 @@ export function Header() {
       {open && (
         <nav className="border-t border-border bg-background md:hidden" aria-label={t("Мобильное меню")}>
           <div className="container-site flex flex-col py-3">
+            <div className="mb-2 flex items-center justify-between border-b border-border pb-3">
+              <span className="eyebrow text-muted-foreground">{t("Язык")}</span>
+              <LanguageSwitcher />
+            </div>
             {NAV.map((item) => (
               <Link
                 key={item.to}

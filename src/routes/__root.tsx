@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
+import { FloatingCall } from "@/components/site/FloatingCall";
 import { FloatingContact } from "@/components/site/FloatingContact";
 import { Footer } from "@/components/site/Footer";
 import { I18nProvider, useT } from "@/lib/i18n/context";
@@ -142,6 +143,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <Footer />
+        <FloatingCall />
         <FloatingContact />
       </div>
       </I18nProvider>

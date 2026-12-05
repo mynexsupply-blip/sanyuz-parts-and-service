@@ -13,7 +13,7 @@ export function KineticBand() {
           <span
             className={`whitespace-nowrap font-display text-4xl font-bold uppercase md:text-7xl ${(i % 2 === 1) === outlineOdd ? "text-outline [--stroke:var(--foreground)]" : "text-foreground"}`}
           >
-            {s}
+            {t(s)}
           </span>
           <Asterisk className="size-8 shrink-0 text-primary md:size-12" aria-hidden />
         </li>

@@ -1,11 +1,11 @@
 /**
  * Site translations. Russian source text is the key: components call t("Русский текст")
- * and the dictionaries in ./dict hold the Uzbek (Latin) and English versions.
+ * and the dictionaries in ./dict hold the Uzbek (Cyrillic) and English versions.
  * A missing entry falls back to Russian, so the page never shows a blank.
  */
 export const LANGS = [
   { code: "ru", label: "RU", name: "Русский" },
-  { code: "uz", label: "UZ", name: "Oʻzbekcha" },
+  { code: "uz", label: "UZ", name: "Ўзбекча" },
   { code: "en", label: "EN", name: "English" },
 ] as const;
 
@@ -47,4 +47,4 @@ export function pluralModelsIn(n: number, lang: Lang) {
   return `${n} ${word}`;
 }
 
-export const HTML_LANG: Record<Lang, string> = { ru: "ru", uz: "uz-Latn", en: "en" };
+export const HTML_LANG: Record<Lang, string> = { ru: "ru", uz: "uz-Cyrl", en: "en" };

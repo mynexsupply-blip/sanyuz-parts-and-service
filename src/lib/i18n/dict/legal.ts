@@ -1,4 +1,4 @@
 import type { Dict } from "../core";
 
-// Key: exact Russian text passed to t(). Values: Uzbek (Latin script) and English.
+// Reserved for future privacy and cookie-policy pages.
 export const DICT_LEGAL: Dict = {};

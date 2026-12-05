@@ -63,7 +63,7 @@ export function ModelSpotlight() {
               <span>
                 <span className="block font-display text-sm font-bold">{x.model}</span>
                 <span className="block text-xs text-muted-foreground">
-                  {CATEGORIES.find((c) => c.slug === x.category)?.name}
+                  {t(CATEGORIES.find((c) => c.slug === x.category)?.name ?? "")}
                 </span>
               </span>
             </button>

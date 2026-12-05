@@ -312,12 +312,36 @@
   }
 }
 
+@keyframes call-vibrate {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-2px) rotate(-14deg); }
+  40% { transform: translateX(2px) rotate(12deg); }
+  60% { transform: translateX(-1px) rotate(-9deg); }
+  80% { transform: translateX(1px) rotate(7deg); }
+}
+
+@utility animate-call-vibrate {
+  animation: call-vibrate 0.24s linear infinite;
+}
+
+@keyframes call-ring {
+  0%, 12%, 100% { transform: rotate(0); }
+  2%, 6%, 10% { transform: rotate(-13deg); }
+  4%, 8% { transform: rotate(13deg); }
+}
+
+@utility animate-call-ring {
+  animation: call-ring 5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-kenburns,
   .animate-drive,
   .animate-rise,
-  .animate-ping-soft {
+  .animate-ping-soft,
+  .animate-call-vibrate,
+  .animate-call-ring {
     animation: none;
   }
 }
